@@ -41,7 +41,18 @@ fi
 
 # 2. Cross configure using NDK wrapper clang with config.sub-friendly host triple linux-musl
 cd "$WORK/cross-build"
-export CC="$LLVM/aarch64-unknown-linux-ohos-clang"
+mkdir -p "$WORK/bin"
+cat > "$WORK/bin/ohos-cc" <<EOF
+#!/usr/bin/env bash
+if [ "\$#" -eq 1 ] && [ "\$1" = "--print-multiarch" ]; then
+  echo "aarch64-linux-gnu"
+  exit 0
+fi
+exec "$LLVM/aarch64-unknown-linux-ohos-clang" "\$@"
+EOF
+chmod +x "$WORK/bin/ohos-cc"
+echo "- CC wrapper (normalizes --print-multiarch label only; invokes OHOS NDK clang for all compile/link): \`$WORK/bin/ohos-cc\`" >> "$OUT_MD"
+export CC="$WORK/bin/ohos-cc"
 export CXX="$LLVM/aarch64-unknown-linux-ohos-clang++"
 export AR="$LLVM/llvm-ar"
 export RANLIB="$LLVM/llvm-ranlib"

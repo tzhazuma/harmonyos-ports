@@ -41,10 +41,30 @@ make -j4 CROSS=1 TARGET=ARMV8 NO_FORTRAN=1 USE_THREAD=0 NO_SHARED=0 libs > make.
 MRC=$?
 echo "- make (\`CROSS=1 TARGET=ARMV8 NO_FORTRAN=1 USE_THREAD=0 libs\`) exit code: \`$MRC\`" >> "$OUT_MD"
 if [ $MRC -eq 0 ]; then
-  LIB=$(ls libopenblas*.so 2>/dev/null | head -1)
-  echo "- **OpenBLAS 纯 C BLAS 交叉编译成功**：产物 \`$LIB\`" >> "$OUT_MD"
+  LIBS=$(find . -maxdepth 2 \( -name "libopenblas*.so*" -o -name "libopenblas*.a" \) -type f | head -8)
+  echo "- **OpenBLAS 纯 C BLAS 交叉编译成功**，产物：" >> "$OUT_MD"
   echo '```' >> "$OUT_MD"
-  readelf -h "$LIB" | grep -E "Class:|Machine:" >> "$OUT_MD"
+  echo "$LIBS" >> "$OUT_MD"
+  for L in $LIBS; do
+    if echo "$L" | grep -q "\.so"; then
+      echo "readelf -h $L:" >> "$OUT_MD"
+      readelf -h "$L" | grep -E "Class:|Machine:" >> "$OUT_MD" || true
+      break
+    fi
+  done
+  # verify archive member architecture if only .a produced
+  A=$(find . -maxdepth 2 -name "libopenblas*.a" -type f | head -1)
+  if [ -n "$A" ]; then
+    mkdir -p arc-check && cd arc-check
+    member=$(ar t "../$A" | head -1)
+    ar x "../$A" "$member" 2>/dev/null || ar x "../$A"
+    OBJ=$(ls *.o 2>/dev/null | head -1)
+    if [ -n "$OBJ" ]; then
+      echo "archive member $member ELF header:" >> "$OUT_MD"
+      readelf -h "$OBJ" | grep -E "Class:|Machine:" >> "$OUT_MD" || true
+    fi
+    cd ..
+  fi
   echo '```' >> "$OUT_MD"
 else
   echo "- **OpenBLAS 交叉编译未通过**，错误与日志尾部：" >> "$OUT_MD"

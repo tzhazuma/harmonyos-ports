@@ -26,7 +26,7 @@
       "upstream_repo": "storytold/photocraft",
       "track": "latest_release",
       "baseline": "v0.24.6",
-      "status": "in_progress"
+      "status": "planned"
     },
     {
       "id": "vectorcraft",
@@ -34,7 +34,7 @@
       "upstream_repo": "storytold/vectorcraft",
       "track": "latest_release",
       "baseline": "v0.27.0",
-      "status": "in_progress"
+      "status": "planned"
     },
     {
       "id": "solidcraft",
@@ -97,8 +97,8 @@
       "target_repo": "tzhazuma/artcraft-harmonyos",
       "upstream_repo": "storytold/wordcraft",
       "track": "latest_release",
-      "baseline": "v0.21.0",
-      "status": "in_progress"
+      "baseline": "v0.22.0",
+      "status": "planned"
     },
     {
       "id": "soundcraft",
@@ -106,7 +106,9 @@
       "upstream_repo": "storytold/soundcraft",
       "track": "latest_release",
       "baseline": "v0.21.0",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "soundcraft-v0.21.0-ohos",
+      "asset": "soundcraft-0.21.0-openharmony-arm64.hap"
     },
     {
       "id": "deckcraft",
@@ -122,7 +124,9 @@
       "upstream_repo": "storytold/cadcraft",
       "track": "latest_release",
       "baseline": "v0.22.1",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "cadcraft-v0.22.1-ohos",
+      "asset": "cadcraft-0.22.1-openharmony-arm64.hap"
     },
     {
       "id": "gridcraft",
@@ -130,19 +134,21 @@
       "upstream_repo": "storytold/gridcraft",
       "track": "latest_release",
       "baseline": "v0.20.0",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "gridcraft-v0.20.0-ohos",
+      "asset": "gridcraft-0.20.0-openharmony-arm64.hap"
     },
     {
       "id": "mailcraft",
       "target_repo": "tzhazuma/artcraft-harmonyos",
       "upstream_repo": "UCSLabs/mailcraft",
       "track": "latest_release",
-      "baseline": "v0.18.0",
+      "baseline": "v0.19.0",
       "status": "planned"
     },
     {
       "id": "freecad",
-      "target_repo": "tzhazuma/freecad-harmonyos",
+      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
       "upstream_repo": "FreeCAD/FreeCAD",
       "track": "latest_release",
       "baseline": "26.3",
@@ -150,7 +156,7 @@
     },
     {
       "id": "blender",
-      "target_repo": "tzhazuma/blender-harmonyos",
+      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
       "upstream_repo": "blender/blender",
       "track": "branch_head",
       "branch": "android",
@@ -159,7 +165,7 @@
     },
     {
       "id": "octave",
-      "target_repo": "tzhazuma/octave-harmonyos",
+      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
       "upstream_repo": "gnu-octave/octave",
       "track": "ftp_tarball",
       "ftp_url": "https://ftp.gnu.org/gnu/octave/",

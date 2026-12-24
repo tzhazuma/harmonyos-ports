@@ -9,9 +9,9 @@
 
 - 主仓 `tzhazuma/harmonyos-ports`：总览、上游跟踪清单（`upstream-manifest.json`）、每日定时上游跟踪 workflow（`.github/workflows/track-upstream.yml`）、共享工具链下载/签名经验。
 - 首批移植仓（按计划逐步建立）：
-  - `notecraft-harmonyos`：NoteCraft（上游 `AlienTechSoftware/notecraft`）— Rust 原生支持 `aarch64-unknown-linux-ohos` target，正在移植 Rust 核心 + ArkUI 界面（构建中）。
+  - [`notecraft-harmonyos`](https://github.com/tzhazuma/notecraft-harmonyos)：NoteCraft（上游 `AlienTechSoftware/notecraft`）— 已发布原生 `.hap`（v0.0.42，Rust 核心 + ArkUI 界面）。
   - `craft-launcher-harmonyos`：Craft Launcher（上游 `storytold/craft-launcher` 最新 `v0.21.2`）— `artcraft-launcher-core` + ArkUI 壳（构建中）。
-  - `artcraft-harmonyos`：ArtCraft 系列应用套件（上游 `storytold/*`、`tangency-labs/solidcraft`、`UCSLabs/mailcraft`）— 分批交叉编译各款纯 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并由 ArkUI 原生界面调用（首批构建中；原 `egui` 桌面 UI 未直接搬移）。
+  - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布首批 3 款原生 `.hap`（GridCraft、CADCraft、SoundCraft），交叉编译各款上游纯 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并由 ArkUI 原生界面调用（原 `egui` 桌面 UI 未直接搬移，其余款按计划分批推进）。
   - `octave-harmonyos`：GNU Octave（Qt / C++ / Fortran 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
   - `freecad-harmonyos`：FreeCAD（Qt / OCCT / Coin3D 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
   - `blender-harmonyos`：Blender（大型 C++ / OpenGL/Vulkan 窗口后端适配，后续攻坚）。
@@ -50,12 +50,26 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **重型依赖实测探针**：[`docs/heavy-deps-probe-results.md`](docs/heavy-deps-probe-results.md)（在 GitHub Actions 实测：CPython 3.11.9 共享库交叉编译成功、OpenBLAS 纯 C BLAS 交叉编译成功；可由 `.github/workflows/probe-heavy-deps.yml` 手动复跑）。
 
 
-## 已发布的应用原生 `.hap`（CI 构建、官方验签与哈希复核通过）
+## 已发布的应用原生 `.hap`（CI 构建，主智能体独立下载复核哈希与官方验签全部通过）
 
-| 应用 | 上游版本 | 包名（bundleName） | 产物 | Release / 校验 |
-|---|---|---|---|---|
-| NoteCraft | `v0.0.42`（上游最新 release） | 见 Release / README | `notecraft-0.0.42-ohos-arm64.hap`（6,167,319 B） | [tzhazuma/notecraft-harmonyos `v0.0.42-ohos`](https://github.com/tzhazuma/notecraft-harmonyos/releases/tag/v0.0.42-ohos) |
+| 应用 | 上游版本 / commit | 交叉编译的上游 Rust crate | 包名（bundleName） / versionName | 产物（大小） | Release |
+|---|---|---|---|---|---|
+| NoteCraft | `AlienTechSoftware/notecraft` `v0.0.42`（`54e9c1f`） | `notecraft-model`、`notecraft-formats`、`notecraft-search`、`notecraft-store`、`notecraft-ink` | `com.alientechsoftware.notecraft` / `0.0.42` | `notecraft-0.0.42-ohos-arm64.hap`（6,167,319 B） | [`v0.0.42-ohos`](https://github.com/tzhazuma/notecraft-harmonyos/releases/tag/v0.0.42-ohos) |
+| GridCraft Core | `storytold/gridcraft` `v0.20.0`（`fc9fd45`） | `gridcraft-core`、`gridcraft-formula`、`gridcraft-functions`、`gridcraft-numfmt`、`gridcraft-model`、`gridcraft-math`、`gridcraft-calc` | `org.tzhazuma.artcraft.gridcraft` / `0.20.0` | `gridcraft-0.20.0-openharmony-arm64.hap`（10,106,774 B） | [`gridcraft-v0.20.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/gridcraft-v0.20.0-ohos) |
+| CADCraft Core | `storytold/cadcraft` `v0.22.1`（`298515c`） | `cadcraft-geom` | `org.tzhazuma.artcraft.cadcraft` / `0.22.1` | `cadcraft-0.22.1-openharmony-arm64.hap`（3,258,114 B） | [`cadcraft-v0.22.1-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/cadcraft-v0.22.1-ohos) |
+| SoundCraft Core | `storytold/soundcraft` `v0.21.0`（`8e70093`） | `soundcraft-dsp` | `org.tzhazuma.artcraft.soundcraft` / `0.21.0` | `soundcraft-0.21.0-openharmony-arm64.hap`（3,876,115 B） | [`soundcraft-v0.21.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/soundcraft-v0.21.0-ohos) |
 
-- 复核实测（主智能体独立下载线上资产验证）：本地 sha256 `c4a0acbbfa3c1e770a69b35829fa36b3debd5849fe23e4508f29a494f6d16884` == API `digest` == Release `SHA256SUMS.txt`；`hap-sign-tool.jar verify-app` 返回 `verify-app success`。
-- 包内原生库 `libs/arm64-v8a/libnotecraft.so` 为 4.69 MB 的 **ELF64 AArch64**，`NEEDED` 依赖为鸿蒙系统库（`libace_napi.z.so`、`libhilog_ndk.z.so`、`libc++_shared.so`、`libc.so`），符号表含真实 Rust/NoteCraft 代码符号。构建于 GitHub Actions（run `51500212712`）。
-- **范围说明**：使用 OpenHarmony 公开 debug 材料签名，未经真机安装运行测试；ArkUI 原生界面调用交叉编译的上游 Rust 核心逻辑，非完整桌面 egui 界面直接移植。
+### 逐包 SHA-256 与功能范围
+
+- **NoteCraft**：sha256 `c4a0acbbfa3c1e770a69b35829fa36b3debd5849fe23e4508f29a494f6d16884`（CI run `51500212712`）。`libnotecraft.so`（4.69 MB，ELF64 AArch64）导出约 30 个 `notecraft_*` C ABI 函数。ArkUI 支持 Markdown 编辑/解析统计/块解析、HTML 渲染、round-trip、模板生成、**真实笔记落盘到应用 `filesDir`（`_node.toml` + `index.md`）**、笔记树列表与 **BM25 全文搜索**。上游补丁仅为 vendored `getrandom 0.2.17` 增加 `target_os = "ohos"` 分支。
+- **GridCraft Core**：sha256 `88711e5ddded2a713af4edea49ea2ee36b4c27f57981893264007990d687d7a0`。ArkUI 调用真实 `gridcraft_calc::evaluate_expr` 在工作簿上求值、`gridcraft_formula::parse/print` 公式解析与规范化打印、`gridcraft_numfmt` 数字格式化、`gridcraft_functions::all()` 函数目录检索（链接 `libtime_service_ndk.so` 提供 chrono 时区符号）。
+- **CADCraft Core**：sha256 `ab301793826a255e0686423553948402e3da8723c7b028cc7280d1b56257545b`。ArkUI 调用真实 `cadcraft-geom`：线/圆相交、圆/圆相交、三点圆/三点弧、直线偏移与切点、折线长度/面积/质心/离散化、样条拟合与求值。
+- **SoundCraft Core**：sha256 `20403b012a6aa594b716f0a2de73f313eabed5c5314c539aa2a2e427bac35028`。ArkUI 调用真实 `soundcraft-dsp`：波形发生器、BS.1770 LUFS 响度与 FFT 频谱分析、biquad 滤波、31 个插件注册表与离线处理、WSOLA 变调、归一化。
+
+### 统一验证结论与限制
+
+- 以上 4 个 `.hap` 与主仓冒烟包 `native-hello-v1.0.0` 均经主智能体**从线上 Release 重新下载**独立核验：本地 sha256 == GitHub API 资产 `digest` == Release 内 `SHA256SUMS.txt`，`hap-sign-tool.jar verify-app` 全部返回 `verify-app success`；包内主 `.so` 均为 ELF64 AArch64，`NEEDED` 仅依赖鸿蒙系统库（`libace_napi.z.so`、`libhilog_ndk.z.so`、`libc++_shared.so`、`libc.so` 等）与 Rust 原生符号，非 APK 改名。
+- **UI 范围**：均为 ArkUI（ArkTS）原生界面驱动上游真实 Rust 核心逻辑，**未直接搬移上游桌面 `egui` UI**；宿主侧桥逻辑跑了 `cargo test`（NoteCraft 与 ArtCraft 各 bridge 测试均通过）。
+- **签名与安装边界**：使用 OpenHarmony 官方公开测试材料（`os_integration` 类型 debug profile）签名，适用于 OpenHarmony 开发板/模拟器/开放签名测试设备。**华为商用零售 HarmonyOS NEXT 手机不接受此类自签 profile**，需要华为开发者账号调试证书 + 绑定设备 UDID 的 `.p7b` profile（流水线已支持替换签名材料后仅重签/重打包，无需重编 Rust）。
+- **真机验证状态**：所有包**均未在物理真机或模拟器上安装运行**，仅完成 CI 编译/打包/签名/静态 ELF 校验与主智能体独立下载复核。
+- 上游跟踪说明：每日 `track-upstream.yml` 持续跟踪全部 20 个上游源；例如 `craft-launcher` 上游已发 `v0.21.2`（Android 侧此前发布 `0.21.1` 为当时最新）、`wordcraft` 已到 `v0.22.0`、`mailcraft` 已到 `v0.19.0`，最新漂移见跟踪 Issue #1。

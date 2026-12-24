@@ -60,6 +60,9 @@ export STRIP="$LLVM/llvm-strip"
 export READELF="$LLVM/llvm-readelf"
 export NM="$LLVM/llvm-nm"
 export OBJDUMP="$LLVM/llvm-objdump"
+# Standard cross-compile autoconf cache answers for musl /dev/ptmx presence (cannot run target conftest)
+export ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no ac_cv_buggy_getaddrinfo=no
+echo "- 交叉编译缓存变量：\`ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no ac_cv_buggy_getaddrinfo=no\`（Autoconf 无法在宿主机执行目标程序所需）" >> "$OUT_MD"
 export CFLAGS="-O2 -fPIC"
 export LDFLAGS="-Wl,-z,max-page-size=16384"
 

@@ -13,8 +13,8 @@
   - [`craft-launcher-harmonyos`](https://github.com/tzhazuma/craft-launcher-harmonyos)：Craft Launcher（上游 `storytold/craft-launcher` `v0.21.2`）— 已发布原生 `.hap`（`artcraft-launcher-core` + ArkUI 检查器界面）。
   - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布两批共 7 款原生 `.hap`（首批 GridCraft、CADCraft、SoundCraft；第二批 WordCraft、PhotoCraft、VectorCraft、LightCraft），交叉编译上游 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并用 ArkUI 原生交互工作台重写界面（非搬移 `egui` UI）。
   - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链（调研开源预编译 flang/gfortran 方案 + 自建交叉运行时，服务 Octave/OpenBLAS-LAPACK）。
-  - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚（musl 依赖交叉编译 + GHOST 窗口后端适配 ArkUI NativeWindow/XComponent）。
-  - `qt6-openharmony`（建立中）：参考 OpenHarmony SIG 公开 Qt 5.15.12 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁，供后续 FreeCAD / Octave 图形界面使用。
+  - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚 — 已发布 musl 依赖包 `ohos-deps-v1` 与 GHOST 窗口后端/核心静态库 `ohos-core-v1`（尚未链接完整 `libblender.so` 或 `.hap`）。
+  - [`qt6-openharmony`](https://github.com/tzhazuma/qt6-openharmony)：参考 OpenHarmony SIG 公开 Qt 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁（`libQt6Core`/`libQt6Gui`/`libqohos` 已在本地交叉编出 ELF64 AArch64，CI 复现与 Release 发布推进中）。
   - FreeCAD / Octave 主仓：待 `qt6-openharmony` 与 Fortran 工具链成熟后推进完整 GUI/核心交叉编译，现阶段见 [`docs/roadmap-heavy-apps.md`](docs/roadmap-heavy-apps.md)。
 
 ## 公开免登录构建工具链来源（已实测通过代理可达）
@@ -88,3 +88,18 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **VectorCraft**（sha256 `421e0beaa266671f66fab341a936c7f3e853149f5af416ecc29e6fe7ddd8622d`）：基于真实路径内核 `craft-geom` + `craft-pathops`，ArkUI Canvas 矢量编辑器：7 种形状生成、平移缩放旋转滑杆、并/交/差/异或布尔运算、偏移/轮廓/简化、点按命中测试（最近路径点/填充包含/轮廓距离）、边界/面积/周长/SVG 路径读出。
 - **LightCraft**（sha256 `377df334689f2d68a0c40957415662d94dc5b39b672f998b85f23f7129b675b3`）：基于 `lightcraft-film`，ArkUI Canvas 底片→正片实时预览 + 直方图、12 款胶片预设、色调/白平衡/黑白覆盖、12 个滑杆驱动 `Converter::convert` 与 `measure` 场景测量。输入为合成负片（非扫描仪 RAW IO）。
 - 这 4 个包均经主智能体独立下载核对（本地 sha256 == API `digest` == `SHA256SUMS.txt`）、`verify-app` 返回 `verify-app success`、`.so` 为 ELF64 AArch64。全部仍未做真机运行测试，完整包名见上表，同样使用 OpenHarmony debug 测试签名材料。
+
+
+## 深度攻坚最新进展（Blender musl 依赖与 GHOST 窗口后端）
+
+以下资产由主智能体重新下载独立核对 `SHA256SUMS.txt` 与 ELF 成员架构（全部 ELF64 AArch64，非 Android bionic 产物）：
+
+- **musl 依赖前缀包**（Release [`ohos-deps-v1`](https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-deps-v1)，CI run `51521971754`）：
+  - `blender-ohos-musl-deps-v1.tar.xz`（4,929,852 B，sha256 `9d2e5d63b15acec2cc841ff39729cb44cc107e7a4d082a7853679a6cc09aa6cc`）
+  - 18 个依赖用 OHOS NDK Clang 15 + musl sysroot 交叉编译：zlib 1.3.1、zstd 1.5.7、libjpeg-turbo 2.1.3、brotli 1.0.9、libpng 1.6.58（NEON）、freetype 2.13.3、expat 2.7.5、libogg 1.3.5、libvorbis 1.3.7、Eigen、fmt 12.1.0、Imath 3.2.2、libdeflate 1.18、OpenJPH 0.25.2、OpenEXR 3.4.10、libxml2 2.14.6、libtiff 4.7.1、sse2neon（Blender 5.3 已不需要 Boost）。包内 29 个 `.a`/`.so` 文件全部由主智能体验证为 ELF64 AArch64。
+- **GHOST OHOS 窗口后端 + 核心静态库**（Release [`ohos-core-v1`](https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-core-v1)，CI run `51522654180`，基线 Blender `2ca6aa7b` `android` 分支）：
+  - `blender-ohos-core-v1.tar.xz`（840,600 B，sha256 `8dd9dc4a0487e57af5ae9eb6f67aeca41975ab4a941ccd8885c79c4e2201b9d5`）
+  - 新增补丁 `patches/blender-android-ohos-ghost.patch` 实现 `GHOST_SystemOHOS`、`GHOST_WindowOHOS`、`GHOST_OHOS_bridge`、`GHOST_OHOS_NAPI`：ArkUI `XComponent` 的 `OHNativeWindow*`（或 surfaceId）交接给 EGL/GLES 上下文（`libEGL.so`/`libGLESv2.so`，pbuffer 兜底），触摸/鼠标/按键事件映射为 GHOST 事件。
+  - CI 与本地均交叉编译通过：宿主代码生成工具（`makesdna`/`makesrna`/`datatoc`/`shader_tool`）+ `libbf_blenlib.a`（139 个 `.o`）+ `libbf_intern_ghost.a`（19 个 `.o`，含 OHOS GHOST 三件套与 `GHOST_ContextEGL`）+ `libbf_dna.a` + `libbf_rna.a`（构建过程共 1,507 个 `.o`）。包内 ELF 成员已由主智能体抽查复核全部 AArch64。
+  - **尚未完成**：未链接完整 `libblender.so` 或可执行文件、未打 `.hap`；OIIO/OCIO musl 版、GLES3 的 epoxy 替代、CPython 嵌入（CPython 3.11.9 交叉已验证，待接入）、Cycles/OpenVDB/FFmpeg 等重型依赖仍在下一步路线图中（详见该仓 `docs/build-status.md` 与 `docs/ghost-ohos-architecture.md`）。
+

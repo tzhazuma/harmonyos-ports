@@ -62,7 +62,8 @@ export NM="$LLVM/llvm-nm"
 export OBJDUMP="$LLVM/llvm-objdump"
 # Standard cross-compile autoconf cache answers for musl /dev/ptmx presence (cannot run target conftest)
 export ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no ac_cv_buggy_getaddrinfo=no ac_cv_lib_intl_textdomain=no
-echo "- 交叉编译缓存变量：\`ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no ac_cv_buggy_getaddrinfo=no\`（Autoconf 无法在宿主机执行目标程序所需）" >> "$OUT_MD"
+export ac_cv_header_libintl_h=no
+echo "Cross cache overrides: dev_ptmx=yes, dev_ptc=no, buggy_getaddrinfo=no, lib_intl_textdomain=no, header_libintl_h=no (OHOS sysroot has stub libintl.h with no prototypes)" >> "$OUT_MD"
 export CFLAGS="-O2 -fPIC"
 export LDFLAGS="-Wl,-z,max-page-size=16384"
 

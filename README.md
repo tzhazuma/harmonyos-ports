@@ -46,3 +46,5 @@
 gh workflow run build-native-hello.yml -R tzhazuma/harmonyos-ports --ref main
 gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 ```
+
+- **重型依赖实测探针**：[`docs/heavy-deps-probe-results.md`](docs/heavy-deps-probe-results.md)（在 GitHub Actions 实测：CPython 3.11.9 共享库交叉编译成功、OpenBLAS 纯 C BLAS 交叉编译成功；可由 `.github/workflows/probe-heavy-deps.yml` 手动复跑）。

@@ -56,3 +56,10 @@
 - 当前 CI 统一使用 OpenHarmony 官方公开测试材料签名的 **`app-distribution-type: os_integration` profile**（`verify-app` 验证签名与摘要通过）。
 - 这类签名面向 **OpenHarmony 标准开发板 / 模拟器 / 开放本地签名的设备**；**华为商用 HarmonyOS NEXT 手机（非开放 root/商用零售签名策略）不会接受此类自签 os_integration profile**，商用设备安装必须改用华为开发者账号申请的调试证书 + AppGallery 调试 provisioning profile（绑定设备 UDID）或正式上架 profile。
 - 本仓所有未真机验证的产物均如实标注“未做真机安装/运行验证”。
+
+## 补充：已在 GitHub Actions 实测交叉编译的底层依赖（2026-12-24）
+
+见 [`heavy-deps-probe-results.md`](heavy-deps-probe-results.md)（workflow `probe-heavy-deps.yml` 实测）：
+
+- **CPython 3.11.9 `libpython3.11.so` 交叉编译到 OHOS musl NDK：实测通过**（`cross configure` 与 `cross make` 均 rc=0）。对 FreeCAD / Blender 来说，嵌入 Python 运行时的最大不确定性之一已经排除；仍需适配 C 扩展与标准库打包。
+- **OpenBLAS `NO_FORTRAN=1` 纯 C BLAS：实测通过**（产出 ELF64 AArch64 对象文件）。仅覆盖纯 C BLAS，不含 Fortran LAPACK；Octave 完整数值栈仍卡在 **NDK 无 Fortran 前端** + Qt6 鸿蒙 QPA 缺失这两项。

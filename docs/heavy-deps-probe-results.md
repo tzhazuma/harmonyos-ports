@@ -9,41 +9,41 @@
 - cross configure exit code: `1`
 configure 失败尾部日志：
 ```
-checking for stdlib.h... yes
-checking for string.h... yes
-checking for memory.h... yes
-checking for strings.h... yes
-checking for inttypes.h... yes
-checking for stdint.h... yes
-checking for unistd.h... yes
-checking minix/config.h usability... no
-checking minix/config.h presence... no
-checking for minix/config.h... no
-checking whether it is safe to define __EXTENSIONS__... yes
-checking for --with-cxx-main=<compiler>... no
-checking for the platform triplet based on compiler characteristics... aarch64-linux-gnu
-checking for multiarch... aarch64-linux-gnu
-checking for PEP 11 support tier... configure: WARNING: aarch64-unknown-linux-musl/clang is not supported
-checking for -Wl,--no-as-needed... no
-checking for the Android API level... not Android
-checking for --with-emscripten-target... 
-checking for --enable-wasm-dynamic-linking... missing
-checking for --enable-wasm-pthreads... missing
-checking for --with-suffix... 
-checking for case-insensitive build directory... no
-checking LIBRARY... libpython$(VERSION)$(ABIFLAGS).a
-checking LINKCC... $(PURIFY) $(MAINCC)
-checking EXPORTSYMS... 
-checking for GNU ld... yes
-checking for --enable-shared... yes
-checking for --with-static-libpython... yes
-checking for --enable-profiling... no
-checking LDLIBRARY... checking HOSTRUNNER... 
-libpython$(LDVERSION).so
-checking for aarch64-unknown-linux-musl-ar... /home/runner/work/harmonyos-ports/harmonyos-ports/.ohos-toolchain/ohos-sdk/12/native/llvm/bin/llvm-ar
-checking for aarch64-unknown-linux-musl-readelf... no
-checking for readelf... readelf
-configure: error: readelf for the host is required for cross builds
+checking SOABI... cpython-311-aarch64-linux-gnu
+checking LDVERSION... $(VERSION)$(ABIFLAGS)
+checking for --with-platlibdir... no
+checking for --with-wheel-pkg-dir... no
+checking whether right shift extends the sign bit... yes
+checking for getc_unlocked() and friends... yes
+checking how to link readline libs... none
+checking for broken nice()... no
+checking for broken poll()... no
+checking for working tzset()... no
+checking for tv_nsec in struct stat... yes
+checking for tv_nsec2 in struct stat... no
+checking curses.h usability... no
+checking curses.h presence... no
+checking for curses.h... no
+checking ncurses.h usability... no
+checking ncurses.h presence... no
+checking for ncurses.h... no
+checking for term.h... no
+checking whether mvwdelch is an expression... no
+checking whether WINDOW has _flags... no
+checking for curses function is_pad... no
+checking for curses function is_term_resized... no
+checking for curses function resize_term... no
+checking for curses function resizeterm... no
+checking for curses function immedok... no
+checking for curses function syncok... no
+checking for curses function wchgat... no
+checking for curses function filter... no
+checking for curses function has_key... no
+checking for curses function typeahead... no
+checking for curses function use_env... no
+configure: checking for device files
+checking for /dev/ptmx... not set
+configure: error: set ac_cv_file__dev_ptmx to yes/no in your CONFIG_SITE file when cross compiling
 ```
 
 ## OpenBLAS (NO_FORTRAN=1, BLAS) 交叉编译到 OpenHarmony 5.0 NDK (aarch64-linux-ohos) 实测

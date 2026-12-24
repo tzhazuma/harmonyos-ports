@@ -6,44 +6,48 @@
 
 - Host build python: /home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/host-build/python
 - CC wrapper (normalizes --print-multiarch label only; invokes OHOS NDK clang for all compile/link): `/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/bin/ohos-cc`
-- cross configure exit code: `1`
-configure 失败尾部日志：
+- 交叉编译缓存变量：`ac_cv_file__dev_ptmx=yes ac_cv_file__dev_ptc=no ac_cv_buggy_getaddrinfo=no`（Autoconf 无法在宿主机执行目标程序所需）
+- cross configure exit code: `0`
+- cross make exit code: `2`
+- **CPython 3.11.9 交叉编译未通过**，首条编译/链接错误与日志尾部：
 ```
-checking SOABI... cpython-311-aarch64-linux-gnu
-checking LDVERSION... $(VERSION)$(ABIFLAGS)
-checking for --with-platlibdir... no
-checking for --with-wheel-pkg-dir... no
-checking whether right shift extends the sign bit... yes
-checking for getc_unlocked() and friends... yes
-checking how to link readline libs... none
-checking for broken nice()... no
-checking for broken poll()... no
-checking for working tzset()... no
-checking for tv_nsec in struct stat... yes
-checking for tv_nsec2 in struct stat... no
-checking curses.h usability... no
-checking curses.h presence... no
-checking for curses.h... no
-checking ncurses.h usability... no
-checking ncurses.h presence... no
-checking for ncurses.h... no
-checking for term.h... no
-checking whether mvwdelch is an expression... no
-checking whether WINDOW has _flags... no
-checking for curses function is_pad... no
-checking for curses function is_term_resized... no
-checking for curses function resize_term... no
-checking for curses function resizeterm... no
-checking for curses function immedok... no
-checking for curses function syncok... no
-checking for curses function wchgat... no
-checking for curses function filter... no
-checking for curses function has_key... no
-checking for curses function typeahead... no
-checking for curses function use_env... no
-configure: checking for device files
-checking for /dev/ptmx... not set
-configure: error: set ac_cv_file__dev_ptmx to yes/no in your CONFIG_SITE file when cross compiling
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:643:35: error: call to undeclared function 'gettext'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:643:35: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const char *' [-Wint-conversion]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:662:35: error: call to undeclared function 'dgettext'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:662:35: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const char *' [-Wint-conversion]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:681:35: error: call to undeclared function 'dcgettext'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:681:35: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const char *' [-Wint-conversion]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:697:14: error: call to undeclared function 'textdomain'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:697:12: error: incompatible integer to pointer conversion assigning to 'const char *' from 'int' [-Wint-conversion]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:736:23: error: call to undeclared function 'bindtextdomain'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:736:21: error: incompatible integer to pointer conversion assigning to 'const char *' from 'int' [-Wint-conversion]
+make: *** [Makefile:2772: Modules/_localemodule.o] Error 1
+--- tail ---
+                ^
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:681:35: error: call to undeclared function 'dcgettext'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+    return PyUnicode_DecodeLocale(dcgettext(domain,msgid,category), NULL);
+                                  ^
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:681:35: error: incompatible integer to pointer conversion passing 'int' to parameter of type 'const char *' [-Wint-conversion]
+    return PyUnicode_DecodeLocale(dcgettext(domain,msgid,category), NULL);
+                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Include/unicodeobject.h:745:17: note: passing argument to parameter 'str' here
+    const char *str,
+                ^
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:697:14: error: call to undeclared function 'textdomain'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+    domain = textdomain(domain);
+             ^
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:697:12: error: incompatible integer to pointer conversion assigning to 'const char *' from 'int' [-Wint-conversion]
+    domain = textdomain(domain);
+           ^ ~~~~~~~~~~~~~~~~~~
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:736:23: error: call to undeclared function 'bindtextdomain'; ISO C99 and later do not support implicit function declarations [-Werror,-Wimplicit-function-declaration]
+    current_dirname = bindtextdomain(domain, dirname);
+                      ^
+/home/runner/work/harmonyos-ports/harmonyos-ports/probe-cpython-work/src/Python-3.11.9/Modules/_localemodule.c:736:21: error: incompatible integer to pointer conversion assigning to 'const char *' from 'int' [-Wint-conversion]
+    current_dirname = bindtextdomain(domain, dirname);
+                    ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+10 errors generated.
+make: *** [Makefile:2772: Modules/_localemodule.o] Error 1
+make: *** Waiting for unfinished jobs....
 ```
 
 ## OpenBLAS (NO_FORTRAN=1, BLAS) 交叉编译到 OpenHarmony 5.0 NDK (aarch64-linux-ohos) 实测

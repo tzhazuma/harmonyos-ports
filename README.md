@@ -48,3 +48,14 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 ```
 
 - **重型依赖实测探针**：[`docs/heavy-deps-probe-results.md`](docs/heavy-deps-probe-results.md)（在 GitHub Actions 实测：CPython 3.11.9 共享库交叉编译成功、OpenBLAS 纯 C BLAS 交叉编译成功；可由 `.github/workflows/probe-heavy-deps.yml` 手动复跑）。
+
+
+## 已发布的应用原生 `.hap`（CI 构建、官方验签与哈希复核通过）
+
+| 应用 | 上游版本 | 包名（bundleName） | 产物 | Release / 校验 |
+|---|---|---|---|---|
+| NoteCraft | `v0.0.42`（上游最新 release） | 见 Release / README | `notecraft-0.0.42-ohos-arm64.hap`（6,167,319 B） | [tzhazuma/notecraft-harmonyos `v0.0.42-ohos`](https://github.com/tzhazuma/notecraft-harmonyos/releases/tag/v0.0.42-ohos) |
+
+- 复核实测（主智能体独立下载线上资产验证）：本地 sha256 `c4a0acbbfa3c1e770a69b35829fa36b3debd5849fe23e4508f29a494f6d16884` == API `digest` == Release `SHA256SUMS.txt`；`hap-sign-tool.jar verify-app` 返回 `verify-app success`。
+- 包内原生库 `libs/arm64-v8a/libnotecraft.so` 为 4.69 MB 的 **ELF64 AArch64**，`NEEDED` 依赖为鸿蒙系统库（`libace_napi.z.so`、`libhilog_ndk.z.so`、`libc++_shared.so`、`libc.so`），符号表含真实 Rust/NoteCraft 代码符号。构建于 GitHub Actions（run `51500212712`）。
+- **范围说明**：使用 OpenHarmony 公开 debug 材料签名，未经真机安装运行测试；ArkUI 原生界面调用交叉编译的上游 Rust 核心逻辑，非完整桌面 egui 界面直接移植。

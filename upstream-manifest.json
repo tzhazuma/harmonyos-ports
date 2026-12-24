@@ -8,7 +8,9 @@
       "upstream_repo": "AlienTechSoftware/notecraft",
       "track": "latest_release",
       "baseline": "v0.0.42",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "v0.0.42-ohos",
+      "asset": "notecraft-0.0.42-ohos-arm64.hap"
     },
     {
       "id": "craft-launcher",

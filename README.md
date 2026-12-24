@@ -9,9 +9,9 @@
 
 - 主仓 `tzhazuma/harmonyos-ports`：总览、上游跟踪清单（`upstream-manifest.json`）、每日定时上游跟踪 workflow（`.github/workflows/track-upstream.yml`）、共享工具链下载/签名经验。
 - 首批移植仓（按计划逐步建立）：
-  - `notecraft-harmonyos`：NoteCraft（上游 `AlienTechSoftware/notecraft`）— Rust 原生支持 `aarch64-unknown-linux-ohos` target，优先打通端到端 `.hap`。
-  - `craft-launcher-harmonyos`：Craft Launcher（上游 `storytold/craft-launcher`）— Rust core + ArkUI 壳。
-  - `artcraft-harmonyos`：ArtCraft 15 款应用套件（上游 `storytold/*`、`tangency-labs/solidcraft`、`UCSLabs/mailcraft`）— 基于 `egui`/`craft-runtime` 的 Rust 应用，原生库交叉到 `aarch64-unknown-linux-ohos` + ArkUI/XComponent 壳。
+  - `notecraft-harmonyos`：NoteCraft（上游 `AlienTechSoftware/notecraft`）— Rust 原生支持 `aarch64-unknown-linux-ohos` target，正在移植 Rust 核心 + ArkUI 界面（构建中）。
+  - `craft-launcher-harmonyos`：Craft Launcher（上游 `storytold/craft-launcher` 最新 `v0.21.2`）— `artcraft-launcher-core` + ArkUI 壳（构建中）。
+  - `artcraft-harmonyos`：ArtCraft 系列应用套件（上游 `storytold/*`、`tangency-labs/solidcraft`、`UCSLabs/mailcraft`）— 分批交叉编译各款纯 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并由 ArkUI 原生界面调用（首批构建中；原 `egui` 桌面 UI 未直接搬移）。
   - `octave-harmonyos`：GNU Octave（Qt / C++ / Fortran 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
   - `freecad-harmonyos`：FreeCAD（Qt / OCCT / Coin3D 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
   - `blender-harmonyos`：Blender（大型 C++ / OpenGL/Vulkan 窗口后端适配，后续攻坚）。
@@ -30,3 +30,19 @@
 
 - CI 默认使用 **OpenHarmony 测试/debug 证书签名**（生成自签 root CA / leaf 或 SDK 测试材料），适用于支持该证书的 OpenHarmony 开发板/模拟器/开发者模式设备。
 - **华为商用 HarmonyOS NEXT 真机正式安装**需要华为开发者账号签发的调试/发布证书与 `provisioning profile`（`.p7b`）；届时只需提供对应加密 Secret 即可在 CI 重签，不重跑 native 编译。
+
+
+## 已验证的云端工具链与首个 `.hap` 产物
+
+- GitHub Actions 流水线 `.github/workflows/build-native-hello.yml` 已实测一次成功（运行 `51486324538`，约 3.5 分钟）：在 runner 上并行分片下载公开 SDK + 命令行工具并缓存 → OHOS NDK Clang 交叉编译 C++ NAPI `libentry.so`（ELF64 AArch64）→ `hvigorw` 打包 `.hap` → `hap-sign-tool.jar` 签名与 `verify-app` 验签通过 → 发布 Release。
+- 首个验证 Release：[`native-hello-v1.0.0`](https://github.com/tzhazuma/harmonyos-ports/releases/tag/native-hello-v1.0.0)（资产 `ohos-native-hello-1.0.0-arm64.hap` + `SHA256SUMS.txt`）。已从本地重新下载该线上资产核对：本地 sha256 == API `digest` == `SHA256SUMS.txt`，并用 `verify-app` 复核通过（`Digest verify result: true`）。
+- 共享脚本（各应用移植仓 CI 直接复用）：`scripts/setup_ohos_toolchain.py`、`scripts/ohos_sign.py`（`signing/` 内为 OpenHarmony 官方公开测试材料，口令均为公开测试口令 `123456`，仅限开发验证使用）。
+- 重型应用（FreeCAD / Blender / Octave 与完整桌面 UI）的实测可行性证据与路线分析见 [`docs/roadmap-heavy-apps.md`](docs/roadmap-heavy-apps.md)。
+- 跟踪状态：每日 `02:23 UTC`（北京时间 10:23）运行 `track-upstream.yml` 自动更新 `.upstream-state.json`、`upstream-report.md` 并原地更新固定跟踪 Issue #1（已在 run `51487383422` 实测成功）。
+
+## 复现命令（GitHub Actions）
+
+```bash
+gh workflow run build-native-hello.yml -R tzhazuma/harmonyos-ports --ref main
+gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
+```

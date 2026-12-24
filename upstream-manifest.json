@@ -2,25 +2,167 @@
   "updated": "2026-12-24",
   "goal": "Port Android-ported apps to native HarmonyOS / OpenHarmony (.hap, arm64-v8a) with upstream tracking",
   "ports": [
-    {"id": "notecraft", "target_repo": "tzhazuma/notecraft-harmonyos", "upstream_repo": "AlienTechSoftware/notecraft", "track": "latest_release", "baseline": "v0.0.42", "status": "planned"},
-    {"id": "craft-launcher", "target_repo": "tzhazuma/craft-launcher-harmonyos", "upstream_repo": "storytold/craft-launcher", "track": "latest_release", "baseline": "v0.21.1", "status": "planned"},
-    {"id": "photocraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/photocraft", "track": "latest_release", "baseline": "v0.24.6", "status": "planned"},
-    {"id": "vectorcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/vectorcraft", "track": "latest_release", "baseline": "v0.27.0", "status": "planned"},
-    {"id": "solidcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "tangency-labs/solidcraft", "track": "latest_release", "baseline": "v0.70.0", "status": "planned"},
-    {"id": "filmcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/filmcraft", "track": "latest_release", "baseline": "v0.21.1", "status": "planned"},
-    {"id": "lightcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/lightcraft", "track": "latest_release", "baseline": "v0.23.0", "status": "planned"},
-    {"id": "pdfcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/pdfcraft", "track": "latest_release", "baseline": "v0.23.2", "status": "planned"},
-    {"id": "effectcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/effectcraft", "track": "latest_stable_release", "baseline": "v0.27.0", "status": "planned"},
-    {"id": "designcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/designcraft", "track": "latest_release", "baseline": "v0.23.0", "status": "planned"},
-    {"id": "figcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/figcraft", "track": "latest_release", "baseline": "v0.21.0", "status": "planned"},
-    {"id": "wordcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/wordcraft", "track": "latest_release", "baseline": "v0.21.0", "status": "planned"},
-    {"id": "soundcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/soundcraft", "track": "latest_release", "baseline": "v0.21.0", "status": "planned"},
-    {"id": "deckcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/deckcraft", "track": "latest_release", "baseline": "v0.20.0", "status": "planned"},
-    {"id": "cadcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/cadcraft", "track": "latest_release", "baseline": "v0.22.1", "status": "planned"},
-    {"id": "gridcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "storytold/gridcraft", "track": "latest_release", "baseline": "v0.20.0", "status": "planned"},
-    {"id": "mailcraft", "target_repo": "tzhazuma/artcraft-harmonyos", "upstream_repo": "UCSLabs/mailcraft", "track": "latest_release", "baseline": "v0.18.0", "status": "planned"},
-    {"id": "freecad", "target_repo": "tzhazuma/freecad-harmonyos", "upstream_repo": "FreeCAD/FreeCAD", "track": "latest_release", "baseline": "26.3", "status": "planned"},
-    {"id": "blender", "target_repo": "tzhazuma/blender-harmonyos", "upstream_repo": "blender/blender", "track": "branch_head", "branch": "android", "baseline": "2ca6aa7b2800179e5e80ceff261168b274265e7a", "status": "planned"},
-    {"id": "octave", "target_repo": "tzhazuma/octave-harmonyos", "upstream_repo": "gnu-octave/octave", "track": "ftp_tarball", "ftp_url": "https://ftp.gnu.org/gnu/octave/", "baseline": "11.3.0", "status": "planned"}
+    {
+      "id": "notecraft",
+      "target_repo": "tzhazuma/notecraft-harmonyos",
+      "upstream_repo": "AlienTechSoftware/notecraft",
+      "track": "latest_release",
+      "baseline": "v0.0.42",
+      "status": "in_progress"
+    },
+    {
+      "id": "craft-launcher",
+      "target_repo": "tzhazuma/craft-launcher-harmonyos",
+      "upstream_repo": "storytold/craft-launcher",
+      "track": "latest_release",
+      "baseline": "v0.21.2",
+      "status": "in_progress"
+    },
+    {
+      "id": "photocraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/photocraft",
+      "track": "latest_release",
+      "baseline": "v0.24.6",
+      "status": "in_progress"
+    },
+    {
+      "id": "vectorcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/vectorcraft",
+      "track": "latest_release",
+      "baseline": "v0.27.0",
+      "status": "in_progress"
+    },
+    {
+      "id": "solidcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "tangency-labs/solidcraft",
+      "track": "latest_release",
+      "baseline": "v0.70.0",
+      "status": "planned"
+    },
+    {
+      "id": "filmcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/filmcraft",
+      "track": "latest_release",
+      "baseline": "v0.21.1",
+      "status": "planned"
+    },
+    {
+      "id": "lightcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/lightcraft",
+      "track": "latest_release",
+      "baseline": "v0.23.0",
+      "status": "planned"
+    },
+    {
+      "id": "pdfcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/pdfcraft",
+      "track": "latest_release",
+      "baseline": "v0.23.2",
+      "status": "planned"
+    },
+    {
+      "id": "effectcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/effectcraft",
+      "track": "latest_stable_release",
+      "baseline": "v0.27.0",
+      "status": "planned"
+    },
+    {
+      "id": "designcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/designcraft",
+      "track": "latest_release",
+      "baseline": "v0.23.0",
+      "status": "planned"
+    },
+    {
+      "id": "figcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/figcraft",
+      "track": "latest_release",
+      "baseline": "v0.21.0",
+      "status": "planned"
+    },
+    {
+      "id": "wordcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/wordcraft",
+      "track": "latest_release",
+      "baseline": "v0.21.0",
+      "status": "in_progress"
+    },
+    {
+      "id": "soundcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/soundcraft",
+      "track": "latest_release",
+      "baseline": "v0.21.0",
+      "status": "in_progress"
+    },
+    {
+      "id": "deckcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/deckcraft",
+      "track": "latest_release",
+      "baseline": "v0.20.0",
+      "status": "planned"
+    },
+    {
+      "id": "cadcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/cadcraft",
+      "track": "latest_release",
+      "baseline": "v0.22.1",
+      "status": "in_progress"
+    },
+    {
+      "id": "gridcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/gridcraft",
+      "track": "latest_release",
+      "baseline": "v0.20.0",
+      "status": "in_progress"
+    },
+    {
+      "id": "mailcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "UCSLabs/mailcraft",
+      "track": "latest_release",
+      "baseline": "v0.18.0",
+      "status": "planned"
+    },
+    {
+      "id": "freecad",
+      "target_repo": "tzhazuma/freecad-harmonyos",
+      "upstream_repo": "FreeCAD/FreeCAD",
+      "track": "latest_release",
+      "baseline": "26.3",
+      "status": "planned"
+    },
+    {
+      "id": "blender",
+      "target_repo": "tzhazuma/blender-harmonyos",
+      "upstream_repo": "blender/blender",
+      "track": "branch_head",
+      "branch": "android",
+      "baseline": "2ca6aa7b2800179e5e80ceff261168b274265e7a",
+      "status": "planned"
+    },
+    {
+      "id": "octave",
+      "target_repo": "tzhazuma/octave-harmonyos",
+      "upstream_repo": "gnu-octave/octave",
+      "track": "ftp_tarball",
+      "ftp_url": "https://ftp.gnu.org/gnu/octave/",
+      "baseline": "11.3.0",
+      "status": "planned"
+    }
   ]
 }

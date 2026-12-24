@@ -159,3 +159,13 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - 统一验证：15 款 `.hap` 全部经主智能体独立下载核对本地 sha256 == API `digest` == `SHA256SUMS.txt`、`verify-app` 返回 `verify-app success`、`.so` 为 ELF64 AArch64 且 `NEEDED` 仅为鸿蒙系统库与 NDK STL。SolidCraft/FilmCraft/EffectCraft/DesignCraft 四款的桥层单测写了但未在 CI 执行（只交叉编译了 `.a`），其余如 b3b 与 batch2 均在 CI 执行了宿主测试。
 - 全部使用 OpenHarmony 公开 debug 签名材料，未在物理设备或模拟器上安装运行。
 
+
+## GNU Octave `11.3.0` 原生 `.hap`（交叉编译解释器 + Flang Fortran 运行时 + ArkUI 工作台）
+
+- Release：[`tzhazuma/octave-harmonyos` `v11.3.0-ohos`](https://github.com/tzhazuma/octave-harmonyos/releases/tag/v11.3.0-ohos)（依赖前缀 Release `octave-ohos-prefix-v1`，构建 CI run `51660903149` 全绿）。
+- 产物：`octave-11.3.0-openharmony-arm64.hap`，50,220,047 B，sha256 `a7db5d3d734a592aa656dc92c5c0d06b4944c6212f3c817cce21e97be12fb0f9`。
+- **主智能体独立复核**：线上资产本地 sha256 == API `digest` == `SHA256SUMS.txt`，`hap-sign-tool.jar verify-app` 返回 `verify-app success`；`libs/arm64-v8a/` 内 `liboctave.so.13`（21.07 MB）、`liboctinterp.so.15`（16.96 MB）、`liboctave_bridge.so`、`libc++_shared.so` 均为 ELF64 AArch64，`ets/modules.abc` 存在，`rawfile/octave_runtime.zip`（10.34 MB `.m` 脚本运行时）内嵌，`NEEDED` 闭包完整。
+- **真实交叉编译内容**：原版 Octave `11.3.0`（源码 sha256 `cb589feb…1d1`，**零源码补丁**）`--disable-gui --without-qt` 交叉编译；Fortran 使用上一轮自建的 LLVM Flang 21.1.8 + `ohos-fc` 包装器与 OpenBLAS 0.3.34，并额外用 Flang 交叉编译参考 **LAPACK 3.12.0**（`liblapack_ohos.a`），静态内置 FFTW 3.3.10、PCRE2、zlib 与 Flang 运行时。
+- **界面与运行方式**：NAPI C++ 桥构造 `octave::cli_application` + `octave::interpreter` 并 `initialize()`，通过 `interpreter::feval("evalc", ...)` 真实执行代码并捕获输出与 `octave_value` 结果；ArkUI 提供命令控制台、示例快捷命令（`eig`/`fft`/`magic(5)`/`A\b`/`cond(hilb(6))` 等）、多行 `.m` 脚本编辑器与 Canvas 曲线绘图。首次启动解压 `octave_runtime.zip` 到 `filesDir/octave` 并运行版本自检。
+- **限制**：非 Qt 图形界面（ArkUI 原生控制台/绘图）；禁用 SuiteSparse/HDF5/ARPACK/OpenSSL/curl 等可选外部库；**未做真机或模拟器安装运行测试**；使用 OpenHarmony 公开 debug 签名材料。
+

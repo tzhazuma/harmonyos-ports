@@ -202,9 +202,11 @@
       "track": "ftp_tarball",
       "ftp_url": "https://ftp.gnu.org/gnu/octave/",
       "baseline": "11.3.0",
-      "status": "in_progress",
+      "status": "released",
       "fortran_toolchain": "https://github.com/tzhazuma/ohos-fortran-toolchain/releases/tag/flang-ohos-musl-v1",
-      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
+      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1",
+      "release_tag": "v11.3.0-ohos",
+      "asset": "octave-11.3.0-openharmony-arm64.hap"
     }
   ]
 }

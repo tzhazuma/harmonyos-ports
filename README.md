@@ -11,7 +11,7 @@
 - 首批移植仓（按计划逐步建立）：
   - [`notecraft-harmonyos`](https://github.com/tzhazuma/notecraft-harmonyos)：NoteCraft（上游 `AlienTechSoftware/notecraft`）— 已发布原生 `.hap`（v0.0.42，Rust 核心 + ArkUI 界面）。
   - [`craft-launcher-harmonyos`](https://github.com/tzhazuma/craft-launcher-harmonyos)：Craft Launcher（上游 `storytold/craft-launcher` `v0.21.2`）— 已发布原生 `.hap`（`artcraft-launcher-core` + ArkUI 检查器界面）。
-  - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布首批 3 款原生 `.hap`（GridCraft、CADCraft、SoundCraft），交叉编译各款上游纯 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并由 ArkUI 原生界面调用（原 `egui` 桌面 UI 未直接搬移，其余款按计划分批推进）。
+  - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布两批共 7 款原生 `.hap`（首批 GridCraft、CADCraft、SoundCraft；第二批 WordCraft、PhotoCraft、VectorCraft、LightCraft），交叉编译上游 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并用 ArkUI 原生交互工作台重写界面（非搬移 `egui` UI）。
   - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链（调研开源预编译 flang/gfortran 方案 + 自建交叉运行时，服务 Octave/OpenBLAS-LAPACK）。
   - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚（musl 依赖交叉编译 + GHOST 窗口后端适配 ArkUI NativeWindow/XComponent）。
   - `qt6-openharmony`（建立中）：参考 OpenHarmony SIG 公开 Qt 5.15.12 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁，供后续 FreeCAD / Octave 图形界面使用。
@@ -51,7 +51,7 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **重型依赖实测探针**：[`docs/heavy-deps-probe-results.md`](docs/heavy-deps-probe-results.md)（在 GitHub Actions 实测：CPython 3.11.9 共享库交叉编译成功、OpenBLAS 纯 C BLAS 交叉编译成功；可由 `.github/workflows/probe-heavy-deps.yml` 手动复跑）。
 
 
-## 已发布的应用原生 `.hap`（CI 构建，主智能体独立下载复核哈希与官方验签全部通过）
+## 已发布的应用原生 `.hap`（含第二批 ArkUI 交互重写）（CI 构建，主智能体独立下载复核哈希与官方验签全部通过）
 
 | 应用 | 上游版本 / commit | 交叉编译的上游 Rust crate | 包名（bundleName） / versionName | 产物（大小） | Release |
 |---|---|---|---|---|---|
@@ -60,6 +60,10 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 | CADCraft Core | `storytold/cadcraft` `v0.22.1`（`298515c`） | `cadcraft-geom` | `org.tzhazuma.artcraft.cadcraft` / `0.22.1` | `cadcraft-0.22.1-openharmony-arm64.hap`（3,258,114 B） | [`cadcraft-v0.22.1-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/cadcraft-v0.22.1-ohos) |
 | SoundCraft Core | `storytold/soundcraft` `v0.21.0`（`8e70093`） | `soundcraft-dsp` | `org.tzhazuma.artcraft.soundcraft` / `0.21.0` | `soundcraft-0.21.0-openharmony-arm64.hap`（3,876,115 B） | [`soundcraft-v0.21.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/soundcraft-v0.21.0-ohos) |
 | Craft Launcher Core | `storytold/craft-launcher` `v0.21.2`（`cdc9435`，上游最新 release） | `artcraft-launcher-core`（`crates/core`） | `ai.storyteller.artcraftlauncher` / `0.21.2` | `craft-launcher-0.21.2-openharmony-arm64.hap`（7,057,425 B） | [`v0.21.2`](https://github.com/tzhazuma/craft-launcher-harmonyos/releases/tag/v0.21.2) |
+| WordCraft Core | `storytold/wordcraft` `v0.22.0`（`e059dd7`） | `wordcraft-doc`、`wordcraft-geom`、craft-libs `craft-codepage`/`craft-zip` | `wordcraft` / `0.22.0` | `wordcraft-0.22.0-openharmony-arm64.hap`（9,874,265 B） | [`wordcraft-v0.22.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/wordcraft-v0.22.0-ohos) |
+| PhotoCraft Core | `storytold/photocraft` `v0.24.6`（`3d66f4e`） | `photocraft-compose`（+doc/color/raster/vector/geom）、craft-libs `craft-cms` 等 | `photocraft` / `0.24.6` | `photocraft-0.24.6-openharmony-arm64.hap`（12,282,030 B） | [`photocraft-v0.24.6-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/photocraft-v0.24.6-ohos) |
+| VectorCraft Path Core | `storytold/vectorcraft` `v0.27.0`（`afcec8a`） | 上游 path kernel：craft-libs `craft-geom` + `craft-pathops`（非 `vectorcraft-doc`） | `vectorcraft` / `0.27.0` | `vectorcraft-0.27.0-openharmony-arm64.hap`（5,611,046 B） | [`vectorcraft-v0.27.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/vectorcraft-v0.27.0-ohos) |
+| LightCraft Film Core | `storytold/lightcraft` `v0.23.0`（`4ddea79`） | `lightcraft-film` | `lightcraft` / `0.23.0` | `lightcraft-0.23.0-openharmony-arm64.hap`（3,188,903 B） | [`lightcraft-v0.23.0-ohos`](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/lightcraft-v0.23.0-ohos) |
 
 ### 逐包 SHA-256 与功能范围
 
@@ -76,3 +80,11 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **签名与安装边界**：使用 OpenHarmony 官方公开测试材料（`os_integration` 类型 debug profile）签名，适用于 OpenHarmony 开发板/模拟器/开放签名测试设备。**华为商用零售 HarmonyOS NEXT 手机不接受此类自签 profile**，需要华为开发者账号调试证书 + 绑定设备 UDID 的 `.p7b` profile（流水线已支持替换签名材料后仅重签/重打包，无需重编 Rust）。
 - **真机验证状态**：所有包**均未在物理真机或模拟器上安装运行**，仅完成 CI 编译/打包/签名/静态 ELF 校验与主智能体独立下载复核。
 - 上游跟踪说明：每日 `track-upstream.yml` 持续跟踪全部 20 个上游源；例如 `craft-launcher` 上游已发 `v0.21.2`（Android 侧此前发布 `0.21.1` 为当时最新）、`wordcraft` 已到 `v0.22.0`、`mailcraft` 已到 `v0.19.0`，最新漂移见跟踪 Issue #1。
+
+### 第二批 ArkUI 交互重写详情（主智能体已独立下载复核全部通过）
+
+- **WordCraft**（sha256 `2b1425593ec9ee2337114b2ae5887bbb61722588df819ae1c39a3db5f37d70fe`，CI run `51518517376`）：块大纲卡片、点选样式库、加粗/斜体/下划线（`Document::format_range`）、段落对齐、插入/删除段落与表格、实时字数/字符统计、搜索高亮命中块、保存/加载 `Document` JSON 到 `filesDir`。
+- **PhotoCraft**（sha256 `85bea36d5d588646715120ce78726c6bd79c2a0576fe56bf602869565baa16e2`）：14 种真实 `photocraft-compose` Adjustment（曝光/色阶/曲线/自然饱和度/色相饱和度/黑白/通道混合/渐变映射/色调分离/阈值等），ArkUI Canvas 实时像素预览、原图/效果图切换、直方图、滑杆/预设叠加编辑栈。输入为程序化测试图（未接 RAW/PSD 文件 IO）。
+- **VectorCraft**（sha256 `421e0beaa266671f66fab341a936c7f3e853149f5af416ecc29e6fe7ddd8622d`）：基于真实路径内核 `craft-geom` + `craft-pathops`，ArkUI Canvas 矢量编辑器：7 种形状生成、平移缩放旋转滑杆、并/交/差/异或布尔运算、偏移/轮廓/简化、点按命中测试（最近路径点/填充包含/轮廓距离）、边界/面积/周长/SVG 路径读出。
+- **LightCraft**（sha256 `377df334689f2d68a0c40957415662d94dc5b39b672f998b85f23f7129b675b3`）：基于 `lightcraft-film`，ArkUI Canvas 底片→正片实时预览 + 直方图、12 款胶片预设、色调/白平衡/黑白覆盖、12 个滑杆驱动 `Converter::convert` 与 `measure` 场景测量。输入为合成负片（非扫描仪 RAW IO）。
+- 这 4 个包均经主智能体独立下载核对（本地 sha256 == API `digest` == `SHA256SUMS.txt`）、`verify-app` 返回 `verify-app success`、`.so` 为 ELF64 AArch64。全部仍未做真机运行测试，包名为各自 README 所列（详见各仓 README），同样使用 OpenHarmony debug 测试签名材料。

@@ -28,7 +28,9 @@
       "upstream_repo": "storytold/photocraft",
       "track": "latest_release",
       "baseline": "v0.24.6",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "photocraft-v0.24.6-ohos",
+      "asset": "photocraft-0.24.6-openharmony-arm64.hap"
     },
     {
       "id": "vectorcraft",
@@ -36,7 +38,9 @@
       "upstream_repo": "storytold/vectorcraft",
       "track": "latest_release",
       "baseline": "v0.27.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "vectorcraft-v0.27.0-ohos",
+      "asset": "vectorcraft-0.27.0-openharmony-arm64.hap"
     },
     {
       "id": "solidcraft",
@@ -60,7 +64,9 @@
       "upstream_repo": "storytold/lightcraft",
       "track": "latest_release",
       "baseline": "v0.23.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "lightcraft-v0.23.0-ohos",
+      "asset": "lightcraft-0.23.0-openharmony-arm64.hap"
     },
     {
       "id": "pdfcraft",
@@ -100,7 +106,9 @@
       "upstream_repo": "storytold/wordcraft",
       "track": "latest_release",
       "baseline": "v0.22.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "wordcraft-v0.22.0-ohos",
+      "asset": "wordcraft-0.22.0-openharmony-arm64.hap"
     },
     {
       "id": "soundcraft",

@@ -11,7 +11,7 @@
 - 首批移植仓（按计划逐步建立）：
   - [`notecraft-harmonyos`](https://github.com/tzhazuma/notecraft-harmonyos)：NoteCraft（上游 `AlienTechSoftware/notecraft`）— 已发布原生 `.hap`（v0.0.42，Rust 核心 + ArkUI 界面）。
   - [`craft-launcher-harmonyos`](https://github.com/tzhazuma/craft-launcher-harmonyos)：Craft Launcher（上游 `storytold/craft-launcher` `v0.21.2`）— 已发布原生 `.hap`（`artcraft-launcher-core` + ArkUI 检查器界面）。
-  - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布两批共 7 款原生 `.hap`（首批 GridCraft、CADCraft、SoundCraft；第二批 WordCraft、PhotoCraft、VectorCraft、LightCraft），交叉编译上游 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并用 ArkUI 原生交互工作台重写界面（非搬移 `egui` UI）。
+  - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 15 款 ArtCraft 套件全部已发布原生 `.hap`（其中 11 款在 `artcraft-harmonyos`，4 款 PDFCraft/FigCraft/DeckCraft/MailCraft 在独立仓 `artcraft-harmonyos-extra`），交叉编译上游 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并用 ArkUI 原生交互工作台重写界面（非搬移 `egui` UI）。
   - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链 — 已发布 `flang-ohos-musl-v1`（LLVM Flang 21.1.8 + 交叉编译的 `flang-rt` + 含 LAPACK 的 OpenBLAS 0.3.34 + `ohos-fc` 包装脚本，已在 qemu-aarch64 下真实运行通过 LAPACK 测试）。
   - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚 — 已发布 musl 依赖包 `ohos-deps-v1` 与 GHOST 窗口后端/核心静态库 `ohos-core-v1`（尚未链接完整 `libblender.so` 或 `.hap`）。
   - [`qt6-openharmony`](https://github.com/tzhazuma/qt6-openharmony)：参考公开 Qt 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁 — 已发布 `qtbase-6.8.3-ohos-patches-v1`（补丁包 + CI 交叉编出的 `libQt6Core.so.6.8.3`、`libQt6Gui.so.6.8.3`、`libqohos.so`，glibc-only 与未解析非弱符号均为 0）。
@@ -139,4 +139,23 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **Qt QPA 运行时 `.hap`**：包内包含 `libQt6Core.so.6`（6.47 MB）、`libQt6Gui.so.6`（8.15 MB）、`libqohos.so`（117 KB）、`libqtdemo.so` 和 `libc++_shared.so`（全部 ELF64 AArch64，符号审计 0 缺失、0 glibc-only）。NAPI 把 `libqohos.so` 配置到应用插件目录，启动 `-platform ohos` 的 `QGuiApplication`，通过 XComponent 交接 `OHNativeWindow` 用 `QPainter`/`QBackingStore` 在 CPU buffer 上实时绘制可交互场景（暂停/小球数量/色相/速度控件与触摸事件）。
 - **Blender 核心几何 + GHOST `.hap`**：`libblender_harmony.so` 静态链接交叉编译的 `libbf_blenlib.a`、`libbf_intern_ghost.a`、`libbf_dna.a` 等真实 Blender 静态库，`.dynsym` 含 224 个 `BLI_`/`GHOST_` 符号（`delaunay_2d`、`perlin` fBm、`BLI_convexhull_2d`、`GHOST_ContextEGL`）。ArkUI `XComponent` 上用 `GHOST_ContextEGL` 在 `OHNativeWindow` 建立 OpenGL ES 上下文实时渲染 Blender 地形网格（分辨率/高度/随机种子滑杆、旋转缩放、线框开关）。注意这是 Blender 核心几何与窗口渲染层，不是完整桌面 Blender（无 Python/Cycles/EEVEE/`bf_gpu`）。
 - **SolidCraft / MailCraft**：ArkUI 界面分别驱动交叉编译的上游 Rust 核心 crate；完整 crate 列表与交互说明见各自仓 `README.md`。
+
+
+## ArtCraft 15/15 全部出齐原生 `.hap`（第三批及补齐款，主智能体全部独立复核通过）
+
+主仓 `tzhazuma/artcraft-harmonyos` 11 款（第一批 GridCraft/CADCraft/SoundCraft + 第二批 WordCraft/PhotoCraft/VectorCraft/LightCraft + 第三批 4 款），独立仓 [`tzhazuma/artcraft-harmonyos-extra`](https://github.com/tzhazuma/artcraft-harmonyos-extra) 4 款（PDFCraft/FigCraft/DeckCraft/MailCraft）。至此与 Android 侧 ArtCraft 15 款清单一一对应。
+
+| 应用 | 上游版本 | 编译的上游 crate 与界面说明（含范围边界） | 产物大小 | 完整 SHA-256 | Release |
+|---|---|---|---|---|---|
+| SolidCraft | `v0.71.0` | 上游 `solidcraft-color` + `solidcraft-display-units`（注：`solidcore/` 不在 v0.71.0 GitHub 源码包内，B-rep 内核未链入；投影网格由桥层生成），ArkUI 3D 投影画布与尺寸滑杆 | 2,988,209 B | `26a5b9a66570371f93fdba181e2b0047aae8bee5c20de21757bcef212d132894` | [solidcraft-v0.71.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/solidcraft-v0.71.0-ohos) |
+| FilmCraft | `v0.21.1` | 上游 `filmcraft-color` + `filmcraft-geom`（时间线模型/剪辑逻辑为桥层实现），ArkUI 时间线片段列表、trim/split/transition/ripple 与时间码、调色预览画布 | 2,996,434 B | `9d3b1d920bc789748161c43c80b60640363d9e2b15c5ca928cc5bb343b358241` | [filmcraft-v0.21.1-ohos](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/filmcraft-v0.21.1-ohos) |
+| EffectCraft | `v0.27.0` | 上游 `effectcraft-color` + `effectcraft-geom`（多层混合合成逻辑在桥层），ArkUI 1–3 层 blend-mode 链与预设、画布预览 | 7,468,684 B | `28c6abe4d32d70393021812cde24cfdbb7d0cb00066c001396cfd2f6fb52237a` | [effectcraft-v0.27.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/effectcraft-v0.27.0-ohos) |
+| DesignCraft | `v0.23.0` | 上游 `designcraft-color` + `designcraft-geom`（网格布局计算在桥层），ArkUI 网格画板、span/margin/gutter/旋转/缩放滑杆与配色色卡 | 10,750,821 B | `bbd63748160d72b7c0a409c06ef2d68f1ee1f3eacb2d3804aff1bbcd189bb783` | [designcraft-v0.23.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/designcraft-v0.23.0-ohos) |
+| PDFCraft | `v0.23.2` | **完整上游 PDF 栈** `pdfcraft-cos` + `pdfcraft-model` + `craft-pdf`：`Document` 生成/写盘/重新解析、页面/大纲/字体/对象统计、内容流文本与矩形/线条预览、搜索、追加页、存读（CI 宿主 `cargo test` 通过） | 5,132,126 B | `dbed03432bbbff8553a3d1dc32aeb1a9f2230f3aa46b02aad2ed864c6b1ceaea` | [pdfcraft-v0.23.2-ohos](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/pdfcraft-v0.23.2-ohos) |
+| FigCraft | `v0.21.0` | **真实上游** `figcraft-doc` + `layout` + `geom` + `color`：场景图、`Document` 创建、样式、`layout_page` 自动布局、JSON 往返（CI 宿主测试通过） | 7,733,951 B | `7a19c7d49b8b4ff89b408d3cc9f5fd174e205b8b82337e18043b522b25f6bbf1` | [figcraft-v0.21.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/figcraft-v0.21.0-ohos) |
+| DeckCraft | `v0.20.0` | **真实上游** `deckcraft-model` + `geom` + `color` + `craft-drawingml`/`craft-xml`：`new_slide`、继承样式 `resolve`、文本替换/格式化、主题色板、JSON 往返（CI 宿主测试通过） | 7,865,654 B | `3bd37a51bd82f6cea2a9bcd07f808babc92cc9afceb20b79709731a469490f64` | [deckcraft-v0.20.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/deckcraft-v0.20.0-ohos) |
+| MailCraft | `v0.19.0` | **真实上游** `mailcraft-mime`：`parse`/`write` MIME 解析与生成、附件解码落盘、撰写 `.eml`、字段搜索（CI 宿主测试通过；本地邮箱无 SMTP/IMAP） | 5,754,630 B | `12fa1f8bc3d8ba5bacbf41c6e0ffc780c9d953153f25740a5e50bdee520afd94` | [mailcraft-v0.19.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/mailcraft-v0.19.0-ohos) |
+
+- 统一验证：15 款 `.hap` 全部经主智能体独立下载核对本地 sha256 == API `digest` == `SHA256SUMS.txt`、`verify-app` 返回 `verify-app success`、`.so` 为 ELF64 AArch64 且 `NEEDED` 仅为鸿蒙系统库与 NDK STL。SolidCraft/FilmCraft/EffectCraft/DesignCraft 四款的桥层单测写了但未在 CI 执行（只交叉编译了 `.a`），其余如 b3b 与 batch2 均在 CI 执行了宿主测试。
+- 全部使用 OpenHarmony 公开 debug 签名材料，未在物理设备或模拟器上安装运行。
 

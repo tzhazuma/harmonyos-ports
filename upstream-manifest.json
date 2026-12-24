@@ -58,7 +58,9 @@
       "upstream_repo": "storytold/filmcraft",
       "track": "latest_release",
       "baseline": "v0.21.1",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "filmcraft-v0.21.1-ohos",
+      "asset": "filmcraft-0.21.1-openharmony-arm64.hap"
     },
     {
       "id": "lightcraft",
@@ -72,11 +74,13 @@
     },
     {
       "id": "pdfcraft",
-      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
       "upstream_repo": "storytold/pdfcraft",
       "track": "latest_release",
       "baseline": "v0.23.2",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "pdfcraft-v0.23.2-ohos",
+      "asset": "pdfcraft-0.23.2-openharmony-arm64.hap"
     },
     {
       "id": "effectcraft",
@@ -84,7 +88,9 @@
       "upstream_repo": "storytold/effectcraft",
       "track": "latest_stable_release",
       "baseline": "v0.27.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "effectcraft-v0.27.0-ohos",
+      "asset": "effectcraft-0.27.0-openharmony-arm64.hap"
     },
     {
       "id": "designcraft",
@@ -92,15 +98,19 @@
       "upstream_repo": "storytold/designcraft",
       "track": "latest_release",
       "baseline": "v0.23.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "designcraft-v0.23.0-ohos",
+      "asset": "designcraft-0.23.0-openharmony-arm64.hap"
     },
     {
       "id": "figcraft",
-      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
       "upstream_repo": "storytold/figcraft",
       "track": "latest_release",
       "baseline": "v0.21.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "figcraft-v0.21.0-ohos",
+      "asset": "figcraft-0.21.0-openharmony-arm64.hap"
     },
     {
       "id": "wordcraft",
@@ -124,11 +134,13 @@
     },
     {
       "id": "deckcraft",
-      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
       "upstream_repo": "storytold/deckcraft",
       "track": "latest_release",
       "baseline": "v0.20.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "deckcraft-v0.20.0-ohos",
+      "asset": "deckcraft-0.20.0-openharmony-arm64.hap"
     },
     {
       "id": "cadcraft",
@@ -176,11 +188,12 @@
       "track": "branch_head",
       "branch": "android",
       "baseline": "2ca6aa7b2800179e5e80ceff261168b274265e7a",
-      "status": "in_progress",
+      "status": "core_released",
       "milestone_releases": [
         "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-deps-v1",
         "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-core-v1"
-      ]
+      ],
+      "core_release_tag": "v5.3.0-alpha-ohos-core1"
     },
     {
       "id": "octave",

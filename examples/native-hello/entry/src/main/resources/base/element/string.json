@@ -1,0 +1,7 @@
+{
+  "string": [
+    { "name": "module_desc", "value": "Native hello module" },
+    { "name": "EntryAbility_desc", "value": "Native hello ability" },
+    { "name": "EntryAbility_label", "value": "OHOS Native Hello" }
+  ]
+}

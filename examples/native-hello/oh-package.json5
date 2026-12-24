@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "native-hello",
+  "version": "1.0.0",
+  "description": "Minimal native C++ NAPI OpenHarmony app",
+  "main": "",
+  "author": "tzhazuma",
+  "license": "Apache-2.0",
+  "dependencies": {}
+}

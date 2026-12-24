@@ -1,0 +1,10 @@
+.ohos-toolchain/
+dist/
+build/
+.cxx/
+oh_modules/
+node_modules/
+.hvigor/
+local.properties
+*.hap
+__pycache__/

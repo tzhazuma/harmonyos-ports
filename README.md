@@ -124,3 +124,19 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
   - CI 符号审计（主智能体已回读核对发布资产 sha256/sums/digest 一致）：`libQt6Core`、`libQt6Gui`、`libqohos` 及链接测试程序 `smoke` 的 **glibc-only 符号均为 0、未解析非弱未定义符号均为 0**。
 - 边界：当前里程碑交叉编译了 Core+Gui+QPA 插件（未交叉 QtWidgets/QML 模块）；尚未打 `.hap` 或在真机/模拟器运行。后续 FreeCAD/Octave GUI 仍需在此 QPA 上交叉 Widgets/OpenGL 模块与宿主界面集成。
 
+
+## 第三批原生 `.hap` 与重型引擎/运行时 `.hap`（主智能体独立复核通过）
+
+以下 `.hap` 均由主智能体从线上 Release 重新下载核对：本地 sha256 == API `digest` == `SHA256SUMS.txt`，`hap-sign-tool.jar verify-app` 全部 `verify-app success`，原生库全部 ELF64 AArch64 且 `NEEDED` 闭合。全部**未做真机运行测试**，使用 OpenHarmony 公开 debug 测试签名材料。
+
+| 项目 | 上游版本 | 产物与大小 | 完整 SHA-256 | Release / CI |
+|---|---|---|---|---|
+| Qt 6.8.3 QPA 运行时演示 | Qt `6.8.3`（`c07c2d5a`）+ `qtbase-6.8.3-ohos.patch` | `qt-6.8.3-qpa-ohos-arm64.hap`（16,383,765 B） | `f8d5512631d0dd1c6e1694d6450c69099a9052b17ff6b49131333fb4767262e7` | [qt6.8.3-ohos-demo-hap-v1](https://github.com/tzhazuma/qt6-openharmony/releases/tag/qt6.8.3-ohos-demo-hap-v1)（CI `51638762997`） |
+| Blender 核心几何 + GHOST 渲染 | Blender `android` 分支 `2ca6aa7b`（`5.3.0-alpha`） | `blender-ohos-5.3.0-alpha-arm64.hap`（2,186,133 B） | `888203fc9ca9b5c1b6926585e09ddb21bebf7bfbd5ac0b1b10046bbe83dd5adb` | [v5.3.0-alpha-ohos-core1](https://github.com/tzhazuma/blender-harmonyos/releases/tag/v5.3.0-alpha-ohos-core1)（CI `51638726451`） |
+| SolidCraft Core | `tangency-labs/solidcraft` `v0.71.0` | `solidcraft-0.71.0-openharmony-arm64.hap`（2,988,209 B） | `26a5b9a66570371f93fdba181e2b0047aae8bee5c20de21757bcef212d132894` | [solidcraft-v0.71.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/solidcraft-v0.71.0-ohos) |
+| MailCraft Core | `UCSLabs/mailcraft` `v0.19.0` | `mailcraft-0.19.0-openharmony-arm64.hap`（5,754,630 B） | `12fa1f8bc3d8ba5bacbf41c6e0ffc780c9d953153f25740a5e50bdee520afd94` | [mailcraft-v0.19.0-ohos](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/mailcraft-v0.19.0-ohos) |
+
+- **Qt QPA 运行时 `.hap`**：包内包含 `libQt6Core.so.6`（6.47 MB）、`libQt6Gui.so.6`（8.15 MB）、`libqohos.so`（117 KB）、`libqtdemo.so` 和 `libc++_shared.so`（全部 ELF64 AArch64，符号审计 0 缺失、0 glibc-only）。NAPI 把 `libqohos.so` 配置到应用插件目录，启动 `-platform ohos` 的 `QGuiApplication`，通过 XComponent 交接 `OHNativeWindow` 用 `QPainter`/`QBackingStore` 在 CPU buffer 上实时绘制可交互场景（暂停/小球数量/色相/速度控件与触摸事件）。
+- **Blender 核心几何 + GHOST `.hap`**：`libblender_harmony.so` 静态链接交叉编译的 `libbf_blenlib.a`、`libbf_intern_ghost.a`、`libbf_dna.a` 等真实 Blender 静态库，`.dynsym` 含 224 个 `BLI_`/`GHOST_` 符号（`delaunay_2d`、`perlin` fBm、`BLI_convexhull_2d`、`GHOST_ContextEGL`）。ArkUI `XComponent` 上用 `GHOST_ContextEGL` 在 `OHNativeWindow` 建立 OpenGL ES 上下文实时渲染 Blender 地形网格（分辨率/高度/随机种子滑杆、旋转缩放、线框开关）。注意这是 Blender 核心几何与窗口渲染层，不是完整桌面 Blender（无 Python/Cycles/EEVEE/`bf_gpu`）。
+- **SolidCraft / MailCraft**：ArkUI 界面分别驱动交叉编译的上游 Rust 核心 crate；完整 crate 列表与交互说明见各自仓 `README.md`。
+

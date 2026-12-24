@@ -47,8 +47,10 @@
       "target_repo": "tzhazuma/artcraft-harmonyos",
       "upstream_repo": "tangency-labs/solidcraft",
       "track": "latest_release",
-      "baseline": "v0.70.0",
-      "status": "planned"
+      "baseline": "v0.71.0",
+      "status": "released",
+      "release_tag": "solidcraft-v0.71.0-ohos",
+      "asset": "solidcraft-0.71.0-openharmony-arm64.hap"
     },
     {
       "id": "filmcraft",
@@ -150,19 +152,21 @@
     },
     {
       "id": "mailcraft",
-      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
       "upstream_repo": "UCSLabs/mailcraft",
       "track": "latest_release",
       "baseline": "v0.19.0",
-      "status": "planned"
+      "status": "released",
+      "release_tag": "mailcraft-v0.19.0-ohos",
+      "asset": "mailcraft-0.19.0-openharmony-arm64.hap"
     },
     {
       "id": "freecad",
-      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
+      "target_repo": "tzhazuma/freecad-harmonyos",
       "upstream_repo": "FreeCAD/FreeCAD",
       "track": "latest_release",
       "baseline": "26.3",
-      "status": "planned",
+      "status": "in_progress",
       "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
     },
     {
@@ -180,12 +184,12 @@
     },
     {
       "id": "octave",
-      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
+      "target_repo": "tzhazuma/octave-harmonyos",
       "upstream_repo": "gnu-octave/octave",
       "track": "ftp_tarball",
       "ftp_url": "https://ftp.gnu.org/gnu/octave/",
       "baseline": "11.3.0",
-      "status": "planned",
+      "status": "in_progress",
       "fortran_toolchain": "https://github.com/tzhazuma/ohos-fortran-toolchain/releases/tag/flang-ohos-musl-v1",
       "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
     }

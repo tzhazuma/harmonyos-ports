@@ -158,12 +158,12 @@
     },
     {
       "id": "blender",
-      "target_repo": "harmonyos-ports (仅跟踪与可行性评估，暂未单独立仓)",
+      "target_repo": "tzhazuma/blender-harmonyos",
       "upstream_repo": "blender/blender",
       "track": "branch_head",
       "branch": "android",
       "baseline": "2ca6aa7b2800179e5e80ceff261168b274265e7a",
-      "status": "planned"
+      "status": "in_progress"
     },
     {
       "id": "octave",

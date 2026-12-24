@@ -169,3 +169,37 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **界面与运行方式**：NAPI C++ 桥构造 `octave::cli_application` + `octave::interpreter` 并 `initialize()`，通过 `interpreter::feval("evalc", ...)` 真实执行代码并捕获输出与 `octave_value` 结果；ArkUI 提供命令控制台、示例快捷命令（`eig`/`fft`/`magic(5)`/`A\b`/`cond(hilb(6))` 等）、多行 `.m` 脚本编辑器与 Canvas 曲线绘图。首次启动解压 `octave_runtime.zip` 到 `filesDir/octave` 并运行版本自检。
 - **限制**：非 Qt 图形界面（ArkUI 原生控制台/绘图）；禁用 SuiteSparse/HDF5/ARPACK/OpenSSL/curl 等可选外部库；**未做真机或模拟器安装运行测试**；使用 OpenHarmony 公开 debug 签名材料。
 
+## 全景汇总：20 款目标应用全部已发布原生 `.hap`（另加冒烟包与 Qt QPA 运行时演示包，共 22 个已发布 `.hap`）
+
+以下 20 款与 Android 移植清单对应的目标应用（NoteCraft、Craft Launcher、ArtCraft 15 款、FreeCAD、Octave、Blender）均已在 GitHub Release 发布原生 OpenHarmony `.hap`（`arm64-v8a`，API 12），全部经主智能体独立下载核对 `sha256 == API digest == SHA256SUMS.txt` 且 `hap-sign-tool.jar verify-app` 返回 `verify-app success`。完整 64 位 sha256 记录在 [`upstream-manifest.json`](upstream-manifest.json)（`release_sha256`）及各 Release 的 `SHA256SUMS.txt`。
+
+| 应用 | 上游版本 | 大小（字节） | sha256 前 16 位 | Release |
+|---|---|---:|---|---|
+| NoteCraft | `0.0.42` | 6,167,319 | `c4a0acbbfa3c1e77` | [Release](https://github.com/tzhazuma/notecraft-harmonyos/releases/tag/v0.0.42-ohos) |
+| Craft Launcher Core | `0.21.2` | 7,057,425 | `c5f5254642c47e1a` | [Release](https://github.com/tzhazuma/craft-launcher-harmonyos/releases/tag/v0.21.2) |
+| GridCraft | `0.20.0` | 10,106,774 | `88711e5ddded2a71` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/gridcraft-v0.20.0-ohos) |
+| CADCraft | `0.22.1` | 3,258,114 | `ab301793826a255e` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/cadcraft-v0.22.1-ohos) |
+| SoundCraft | `0.21.0` | 3,876,115 | `20403b012a6aa594` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/soundcraft-v0.21.0-ohos) |
+| WordCraft | `0.22.0` | 9,874,265 | `2b1425593ec9ee23` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/wordcraft-v0.22.0-ohos) |
+| PhotoCraft | `0.24.6` | 12,282,030 | `85bea36d5d588646` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/photocraft-v0.24.6-ohos) |
+| VectorCraft | `0.27.0` | 5,611,046 | `421e0beaa266671f` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/vectorcraft-v0.27.0-ohos) |
+| LightCraft | `0.23.0` | 3,188,903 | `377df334689f2d68` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/lightcraft-v0.23.0-ohos) |
+| SolidCraft | `0.71.0` | 2,988,209 | `26a5b9a66570371f` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/solidcraft-v0.71.0-ohos) |
+| FilmCraft | `0.21.1` | 2,996,434 | `9d3b1d920bc78974` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/filmcraft-v0.21.1-ohos) |
+| EffectCraft | `0.27.0` | 7,468,684 | `28c6abe4d32d7039` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/effectcraft-v0.27.0-ohos) |
+| DesignCraft | `0.23.0` | 10,750,821 | `bbd63748160d72b7` | [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/designcraft-v0.23.0-ohos) |
+| PDFCraft | `0.23.2` | 5,132,126 | `dbed03432bbbff85` | [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/pdfcraft-v0.23.2-ohos) |
+| FigCraft | `0.21.0` | 7,733,951 | `7a19c7d49b8b4ff8` | [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/figcraft-v0.21.0-ohos) |
+| DeckCraft | `0.20.0` | 7,865,654 | `3bd37a51bd82f6ce` | [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/deckcraft-v0.20.0-ohos) |
+| MailCraft | `0.19.0` | 5,754,630 | `12fa1f8bc3d8ba5b` | [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/mailcraft-v0.19.0-ohos) |
+| FreeCAD（非 GUI 核心 + Part/OCCT + CPython） | `26.3` | 58,360,154 | `5b5b834c82924817` | [Release](https://github.com/tzhazuma/freecad-harmonyos/releases/tag/v26.3-ohos) |
+| GNU Octave（解释器核心 + ArkUI 控制台/绘图） | `11.3.0` | 50,220,047 | `a7db5d3d734a592a` | [Release](https://github.com/tzhazuma/octave-harmonyos/releases/tag/v11.3.0-ohos) |
+| Blender（核心几何 BLI + GHOST EGL 窗口层） | `5.3.0-alpha` | 2,186,133 | `888203fc9ca9b5c1` | [Release](https://github.com/tzhazuma/blender-harmonyos/releases/tag/v5.3.0-alpha-ohos-core1) |
+| 工具链冒烟 `native-hello` | 1.0.0 | 1,387,307 | `dd54b846c801ab66` | [Release](https://github.com/tzhazuma/harmonyos-ports/releases/tag/native-hello-v1.0.0) |
+| Qt 6.8.3 QPA 运行时演示 | 6.8.3 | 16,383,765 | `f8d5512631d0dd1c` | [Release](https://github.com/tzhazuma/qt6-openharmony/releases/tag/qt6.8.3-ohos-demo-hap-v1) |
+
+### 重型包的范围与验证边界（如实说明）
+- **FreeCAD `26.3`**：交叉编译真实 `FreeCADBase`/`FreeCADApp`/`FreeCAD.so`/`Part.so`/`Materials.so` + OCCT 7.9.3（48 个 `libTK*.so.7.9`）+ Qt 6.8.3 Core/Xml/Network/Concurrent + 静态 CPython 3.11.9（嵌入 `libFreeCADBase.so`）+ LLVM 18 libc++ 运行时。ArkUI 提供参数化实体滑杆/布尔运算/圆角 + 来自 OCCT `tessellate()` 的 3D 着色预览 + Python 控制台（`runPython`）+ STEP/STL/BREP 导出。非 Qt Widgets/Coin3D 桌面 GUI（GUI 与 Sketcher/PartDesign 等模块关闭）。主智能体额外对包内全部 59 个 `.so` 独立做了 `NEEDED` 闭合检查：0 缺失、全部 ELF64 AArch64。CI 中可选的 QEMU 运行步骤因 runner 无 `qemu-aarch64-static` 而跳过，未做运行验证。
+- **Octave `11.3.0`**：原版源码零补丁交叉编译 `liboctave.so.13`/`liboctinterp.so.15`，嵌入 Flang 交叉 LAPACK 3.12 + OpenBLAS + FFTW，ArkUI 控制台/脚本编辑器 + Canvas 曲线图。非 Qt GUI；部分可选外部库（SuiteSparse/HDF5 等）关闭；未做真机运行测试。
+- **Blender `5.3.0-alpha`**：嵌入真实交叉编译的 `libbf_blenlib.a`/`libbf_intern_ghost.a`/`libbf_dna.a` 等，在 ArkUI `XComponent` 上由 `GHOST_ContextEGL` 建立 GLES3 上下文渲染 Blender CDT/Perlin fBm 地形网格。这是 Blender 核心几何与窗口层 `.hap`，**不是**完整桌面 Blender（未链接 `libblender.so`，无 Python/Cycles/EEVEE/`bf_gpu`）。未做真机运行测试。
+- **签名与真机**：所有 `.hap` 使用 OpenHarmony 官方公开 debug 材料（`os_integration` profile）签名，适用于 OpenHarmony 开发/测试设备；华为商用零售 HarmonyOS NEXT 手机需开发者账号证书与绑定 UDID 的 profile。**全部 22 个 `.hap` 均未在物理真机或模拟器上安装运行。**

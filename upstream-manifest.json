@@ -10,7 +10,9 @@
       "baseline": "v0.0.42",
       "status": "released",
       "release_tag": "v0.0.42-ohos",
-      "asset": "notecraft-0.0.42-ohos-arm64.hap"
+      "asset": "notecraft-0.0.42-ohos-arm64.hap",
+      "release_asset_size": 6167319,
+      "release_sha256": "c4a0acbbfa3c1e770a69b35829fa36b3debd5849fe23e4508f29a494f6d16884"
     },
     {
       "id": "craft-launcher",
@@ -20,7 +22,9 @@
       "baseline": "v0.21.2",
       "status": "released",
       "release_tag": "v0.21.2",
-      "asset": "craft-launcher-0.21.2-openharmony-arm64.hap"
+      "asset": "craft-launcher-0.21.2-openharmony-arm64.hap",
+      "release_asset_size": 7057425,
+      "release_sha256": "c5f5254642c47e1ae873ecdb1e119ac04df484adfc67a388fdd90971dd10d36c"
     },
     {
       "id": "photocraft",
@@ -30,7 +34,9 @@
       "baseline": "v0.24.6",
       "status": "released",
       "release_tag": "photocraft-v0.24.6-ohos",
-      "asset": "photocraft-0.24.6-openharmony-arm64.hap"
+      "asset": "photocraft-0.24.6-openharmony-arm64.hap",
+      "release_asset_size": 12282030,
+      "release_sha256": "85bea36d5d588646715120ce78726c6bd79c2a0576fe56bf602869565baa16e2"
     },
     {
       "id": "vectorcraft",
@@ -40,7 +46,9 @@
       "baseline": "v0.27.0",
       "status": "released",
       "release_tag": "vectorcraft-v0.27.0-ohos",
-      "asset": "vectorcraft-0.27.0-openharmony-arm64.hap"
+      "asset": "vectorcraft-0.27.0-openharmony-arm64.hap",
+      "release_asset_size": 5611046,
+      "release_sha256": "421e0beaa266671f66fab341a936c7f3e853149f5af416ecc29e6fe7ddd8622d"
     },
     {
       "id": "solidcraft",
@@ -50,7 +58,9 @@
       "baseline": "v0.71.0",
       "status": "released",
       "release_tag": "solidcraft-v0.71.0-ohos",
-      "asset": "solidcraft-0.71.0-openharmony-arm64.hap"
+      "asset": "solidcraft-0.71.0-openharmony-arm64.hap",
+      "release_asset_size": 2988209,
+      "release_sha256": "26a5b9a66570371f93fdba181e2b0047aae8bee5c20de21757bcef212d132894"
     },
     {
       "id": "filmcraft",
@@ -60,7 +70,9 @@
       "baseline": "v0.21.1",
       "status": "released",
       "release_tag": "filmcraft-v0.21.1-ohos",
-      "asset": "filmcraft-0.21.1-openharmony-arm64.hap"
+      "asset": "filmcraft-0.21.1-openharmony-arm64.hap",
+      "release_asset_size": 2996434,
+      "release_sha256": "9d3b1d920bc789748161c43c80b60640363d9e2b15c5ca928cc5bb343b358241"
     },
     {
       "id": "lightcraft",
@@ -70,7 +82,9 @@
       "baseline": "v0.23.0",
       "status": "released",
       "release_tag": "lightcraft-v0.23.0-ohos",
-      "asset": "lightcraft-0.23.0-openharmony-arm64.hap"
+      "asset": "lightcraft-0.23.0-openharmony-arm64.hap",
+      "release_asset_size": 3188903,
+      "release_sha256": "377df334689f2d68a0c40957415662d94dc5b39b672f998b85f23f7129b675b3"
     },
     {
       "id": "pdfcraft",
@@ -80,7 +94,9 @@
       "baseline": "v0.23.2",
       "status": "released",
       "release_tag": "pdfcraft-v0.23.2-ohos",
-      "asset": "pdfcraft-0.23.2-openharmony-arm64.hap"
+      "asset": "pdfcraft-0.23.2-openharmony-arm64.hap",
+      "release_asset_size": 5132126,
+      "release_sha256": "dbed03432bbbff8553a3d1dc32aeb1a9f2230f3aa46b02aad2ed864c6b1ceaea"
     },
     {
       "id": "effectcraft",
@@ -90,7 +106,9 @@
       "baseline": "v0.27.0",
       "status": "released",
       "release_tag": "effectcraft-v0.27.0-ohos",
-      "asset": "effectcraft-0.27.0-openharmony-arm64.hap"
+      "asset": "effectcraft-0.27.0-openharmony-arm64.hap",
+      "release_asset_size": 7468684,
+      "release_sha256": "28c6abe4d32d70393021812cde24cfdbb7d0cb00066c001396cfd2f6fb52237a"
     },
     {
       "id": "designcraft",
@@ -100,7 +118,9 @@
       "baseline": "v0.23.0",
       "status": "released",
       "release_tag": "designcraft-v0.23.0-ohos",
-      "asset": "designcraft-0.23.0-openharmony-arm64.hap"
+      "asset": "designcraft-0.23.0-openharmony-arm64.hap",
+      "release_asset_size": 10750821,
+      "release_sha256": "bbd63748160d72b7c0a409c06ef2d68f1ee1f3eacb2d3804aff1bbcd189bb783"
     },
     {
       "id": "figcraft",
@@ -110,7 +130,9 @@
       "baseline": "v0.21.0",
       "status": "released",
       "release_tag": "figcraft-v0.21.0-ohos",
-      "asset": "figcraft-0.21.0-openharmony-arm64.hap"
+      "asset": "figcraft-0.21.0-openharmony-arm64.hap",
+      "release_asset_size": 7733951,
+      "release_sha256": "7a19c7d49b8b4ff89b408d3cc9f5fd174e205b8b82337e18043b522b25f6bbf1"
     },
     {
       "id": "wordcraft",
@@ -120,7 +142,9 @@
       "baseline": "v0.22.0",
       "status": "released",
       "release_tag": "wordcraft-v0.22.0-ohos",
-      "asset": "wordcraft-0.22.0-openharmony-arm64.hap"
+      "asset": "wordcraft-0.22.0-openharmony-arm64.hap",
+      "release_asset_size": 9874265,
+      "release_sha256": "2b1425593ec9ee2337114b2ae5887bbb61722588df819ae1c39a3db5f37d70fe"
     },
     {
       "id": "soundcraft",
@@ -130,7 +154,9 @@
       "baseline": "v0.21.0",
       "status": "released",
       "release_tag": "soundcraft-v0.21.0-ohos",
-      "asset": "soundcraft-0.21.0-openharmony-arm64.hap"
+      "asset": "soundcraft-0.21.0-openharmony-arm64.hap",
+      "release_asset_size": 3876115,
+      "release_sha256": "20403b012a6aa594b716f0a2de73f313eabed5c5314c539aa2a2e427bac35028"
     },
     {
       "id": "deckcraft",
@@ -140,7 +166,9 @@
       "baseline": "v0.20.0",
       "status": "released",
       "release_tag": "deckcraft-v0.20.0-ohos",
-      "asset": "deckcraft-0.20.0-openharmony-arm64.hap"
+      "asset": "deckcraft-0.20.0-openharmony-arm64.hap",
+      "release_asset_size": 7865654,
+      "release_sha256": "3bd37a51bd82f6cea2a9bcd07f808babc92cc9afceb20b79709731a469490f64"
     },
     {
       "id": "cadcraft",
@@ -150,7 +178,9 @@
       "baseline": "v0.22.1",
       "status": "released",
       "release_tag": "cadcraft-v0.22.1-ohos",
-      "asset": "cadcraft-0.22.1-openharmony-arm64.hap"
+      "asset": "cadcraft-0.22.1-openharmony-arm64.hap",
+      "release_asset_size": 3258114,
+      "release_sha256": "ab301793826a255e0686423553948402e3da8723c7b028cc7280d1b56257545b"
     },
     {
       "id": "gridcraft",
@@ -160,7 +190,9 @@
       "baseline": "v0.20.0",
       "status": "released",
       "release_tag": "gridcraft-v0.20.0-ohos",
-      "asset": "gridcraft-0.20.0-openharmony-arm64.hap"
+      "asset": "gridcraft-0.20.0-openharmony-arm64.hap",
+      "release_asset_size": 10106774,
+      "release_sha256": "88711e5ddded2a713af4edea49ea2ee36b4c27f57981893264007990d687d7a0"
     },
     {
       "id": "mailcraft",
@@ -170,7 +202,9 @@
       "baseline": "v0.19.0",
       "status": "released",
       "release_tag": "mailcraft-v0.19.0-ohos",
-      "asset": "mailcraft-0.19.0-openharmony-arm64.hap"
+      "asset": "mailcraft-0.19.0-openharmony-arm64.hap",
+      "release_asset_size": 5754630,
+      "release_sha256": "12fa1f8bc3d8ba5bacbf41c6e0ffc780c9d953153f25740a5e50bdee520afd94"
     },
     {
       "id": "freecad",
@@ -178,8 +212,12 @@
       "upstream_repo": "FreeCAD/FreeCAD",
       "track": "latest_release",
       "baseline": "26.3",
-      "status": "in_progress",
-      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
+      "status": "released",
+      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1",
+      "release_tag": "v26.3-ohos",
+      "asset": "freecad-26.3-openharmony-arm64.hap",
+      "release_asset_size": 58360154,
+      "release_sha256": "5b5b834c82924817d0c73e24cfde42a00881a7c1ee0a19bdc32d9db4f111608c"
     },
     {
       "id": "blender",
@@ -193,7 +231,11 @@
         "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-deps-v1",
         "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-core-v1"
       ],
-      "core_release_tag": "v5.3.0-alpha-ohos-core1"
+      "core_release_tag": "v5.3.0-alpha-ohos-core1",
+      "release_tag": "v5.3.0-alpha-ohos-core1",
+      "asset": "blender-ohos-5.3.0-alpha-arm64.hap",
+      "release_asset_size": 2186133,
+      "release_sha256": "888203fc9ca9b5c1b6926585e09ddb21bebf7bfbd5ac0b1b10046bbe83dd5adb"
     },
     {
       "id": "octave",
@@ -206,7 +248,9 @@
       "fortran_toolchain": "https://github.com/tzhazuma/ohos-fortran-toolchain/releases/tag/flang-ohos-musl-v1",
       "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1",
       "release_tag": "v11.3.0-ohos",
-      "asset": "octave-11.3.0-openharmony-arm64.hap"
+      "asset": "octave-11.3.0-openharmony-arm64.hap",
+      "release_asset_size": 50220047,
+      "release_sha256": "a7db5d3d734a592aa656dc92c5c0d06b4944c6212f3c817cce21e97be12fb0f9"
     }
   ]
 }

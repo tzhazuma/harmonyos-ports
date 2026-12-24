@@ -12,9 +12,10 @@
   - [`notecraft-harmonyos`](https://github.com/tzhazuma/notecraft-harmonyos)：NoteCraft（上游 `AlienTechSoftware/notecraft`）— 已发布原生 `.hap`（v0.0.42，Rust 核心 + ArkUI 界面）。
   - [`craft-launcher-harmonyos`](https://github.com/tzhazuma/craft-launcher-harmonyos)：Craft Launcher（上游 `storytold/craft-launcher` `v0.21.2`）— 已发布原生 `.hap`（`artcraft-launcher-core` + ArkUI 检查器界面）。
   - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布首批 3 款原生 `.hap`（GridCraft、CADCraft、SoundCraft），交叉编译各款上游纯 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并由 ArkUI 原生界面调用（原 `egui` 桌面 UI 未直接搬移，其余款按计划分批推进）。
-  - `octave-harmonyos`：GNU Octave（Qt / C++ / Fortran 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
-  - `freecad-harmonyos`：FreeCAD（Qt / OCCT / Coin3D 依赖链移植，需评估 Qt for HarmonyOS / musl 依赖）。
-  - `blender-harmonyos`：Blender（大型 C++ / OpenGL/Vulkan 窗口后端适配，后续攻坚）。
+  - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链（调研开源预编译 flang/gfortran 方案 + 自建交叉运行时，服务 Octave/OpenBLAS-LAPACK）。
+  - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚（musl 依赖交叉编译 + GHOST 窗口后端适配 ArkUI NativeWindow/XComponent）。
+  - `qt6-openharmony`（建立中）：参考 OpenHarmony SIG 公开 Qt 5.15.12 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁，供后续 FreeCAD / Octave 图形界面使用。
+  - FreeCAD / Octave 主仓：待 `qt6-openharmony` 与 Fortran 工具链成熟后推进完整 GUI/核心交叉编译，现阶段见 [`docs/roadmap-heavy-apps.md`](docs/roadmap-heavy-apps.md)。
 
 ## 公开免登录构建工具链来源（已实测通过代理可达）
 

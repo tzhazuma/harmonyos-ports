@@ -18,7 +18,9 @@
       "upstream_repo": "storytold/craft-launcher",
       "track": "latest_release",
       "baseline": "v0.21.2",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "v0.21.2",
+      "asset": "craft-launcher-0.21.2-openharmony-arm64.hap"
     },
     {
       "id": "photocraft",

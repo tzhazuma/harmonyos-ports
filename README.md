@@ -12,9 +12,9 @@
   - [`notecraft-harmonyos`](https://github.com/tzhazuma/notecraft-harmonyos)：NoteCraft（上游 `AlienTechSoftware/notecraft`）— 已发布原生 `.hap`（v0.0.42，Rust 核心 + ArkUI 界面）。
   - [`craft-launcher-harmonyos`](https://github.com/tzhazuma/craft-launcher-harmonyos)：Craft Launcher（上游 `storytold/craft-launcher` `v0.21.2`）— 已发布原生 `.hap`（`artcraft-launcher-core` + ArkUI 检查器界面）。
   - [`artcraft-harmonyos`](https://github.com/tzhazuma/artcraft-harmonyos)：ArtCraft 系列应用套件 — 已发布两批共 7 款原生 `.hap`（首批 GridCraft、CADCraft、SoundCraft；第二批 WordCraft、PhotoCraft、VectorCraft、LightCraft），交叉编译上游 Rust 核心 crate 到 `aarch64-unknown-linux-ohos` 并用 ArkUI 原生交互工作台重写界面（非搬移 `egui` UI）。
-  - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链（调研开源预编译 flang/gfortran 方案 + 自建交叉运行时，服务 Octave/OpenBLAS-LAPACK）。
+  - [`ohos-fortran-toolchain`](https://github.com/tzhazuma/ohos-fortran-toolchain)：面向 OHOS musl (`aarch64-unknown-linux-ohos`) 的 Fortran 交叉工具链 — 已发布 `flang-ohos-musl-v1`（LLVM Flang 21.1.8 + 交叉编译的 `flang-rt` + 含 LAPACK 的 OpenBLAS 0.3.34 + `ohos-fc` 包装脚本，已在 qemu-aarch64 下真实运行通过 LAPACK 测试）。
   - [`blender-harmonyos`](https://github.com/tzhazuma/blender-harmonyos)：Blender 鸿蒙原生移植攻坚 — 已发布 musl 依赖包 `ohos-deps-v1` 与 GHOST 窗口后端/核心静态库 `ohos-core-v1`（尚未链接完整 `libblender.so` 或 `.hap`）。
-  - [`qt6-openharmony`](https://github.com/tzhazuma/qt6-openharmony)：参考 OpenHarmony SIG 公开 Qt 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁（`libQt6Core`/`libQt6Gui`/`libqohos` 已在本地交叉编出 ELF64 AArch64，CI 复现与 Release 发布推进中）。
+  - [`qt6-openharmony`](https://github.com/tzhazuma/qt6-openharmony)：参考公开 Qt 移植补丁实现 Qt `6.8.3` 的 OpenHarmony QPA 移植补丁 — 已发布 `qtbase-6.8.3-ohos-patches-v1`（补丁包 + CI 交叉编出的 `libQt6Core.so.6.8.3`、`libQt6Gui.so.6.8.3`、`libqohos.so`，glibc-only 与未解析非弱符号均为 0）。
   - FreeCAD / Octave 主仓：待 `qt6-openharmony` 与 Fortran 工具链成熟后推进完整 GUI/核心交叉编译，现阶段见 [`docs/roadmap-heavy-apps.md`](docs/roadmap-heavy-apps.md)。
 
 ## 公开免登录构建工具链来源（已实测通过代理可达）
@@ -102,4 +102,25 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
   - 新增补丁 `patches/blender-android-ohos-ghost.patch` 实现 `GHOST_SystemOHOS`、`GHOST_WindowOHOS`、`GHOST_OHOS_bridge`、`GHOST_OHOS_NAPI`：ArkUI `XComponent` 的 `OHNativeWindow*`（或 surfaceId）交接给 EGL/GLES 上下文（`libEGL.so`/`libGLESv2.so`，pbuffer 兜底），触摸/鼠标/按键事件映射为 GHOST 事件。
   - CI 与本地均交叉编译通过：宿主代码生成工具（`makesdna`/`makesrna`/`datatoc`/`shader_tool`）+ `libbf_blenlib.a`（139 个 `.o`）+ `libbf_intern_ghost.a`（19 个 `.o`，含 OHOS GHOST 三件套与 `GHOST_ContextEGL`）+ `libbf_dna.a` + `libbf_rna.a`（构建过程共 1,507 个 `.o`）。包内 ELF 成员已由主智能体抽查复核全部 AArch64。
   - **尚未完成**：未链接完整 `libblender.so` 或可执行文件、未打 `.hap`；OIIO/OCIO musl 版、GLES3 的 epoxy 替代、CPython 嵌入（CPython 3.11.9 交叉已验证，待接入）、Cycles/OpenVDB/FFmpeg 等重型依赖仍在下一步路线图中（详见该仓 `docs/build-status.md` 与 `docs/ghost-ohos-architecture.md`）。
+
+
+## 深度攻坚最新进展（Fortran musl 工具链与 Qt 6.8.3 QPA 补丁）
+
+### Fortran 工具链（Release [`flang-ohos-musl-v1`](https://github.com/tzhazuma/ohos-fortran-toolchain/releases/tag/flang-ohos-musl-v1)，CI run `51527446749` / 发布 run `51529668701`）
+
+- 开源预编译调研结论：当前 Bootlin `aarch64--musl--stable`（2024.05/2025.08/2026.08）已不含 gfortran；musl.cc 在 GitHub runner 上 TCP 443 超时；OHOS NDK/LLVM 15 无 flang。因此采用 **LLVM 官方预编译 Flang 21.1.8**（host x86_64）+ 用 OHOS NDK Clang 15.0.4 交叉编译 llvm-project 21.1.8 的 **`flang-rt`**（`libflang_rt.runtime.a`）+ 用 Flang 交叉编译 **OpenBLAS 0.3.34（`NO_FORTRAN=0`，含 LAPACK）**。
+- 运行时包 `flang-ohos-musl-v1-runtime.tar.zst`：2,784,797 B，sha256 `47a36a107f8d83a82041ad0ef3792c347a5695c5d49327b9dc9621d76de72635`。内含 `bin/ohos-fc` 包装器、`libflang_rt.runtime.a`、`libopenblas_lapack.a`、测试源码与 qemu/审计日志。
+- 验证（主智能体重新下载线上资产复核 sha256/sums/digest 一致 + 本地 readelf/nm 审计 + CI qemu 运行）：
+  - 静态可执行文件 `fortran_lapack_probe_static` 在 **qemu-aarch64 下真实执行**：`dgesv` 求解 4x4 线性方程组 `info=0`，解为 `1.0000 2.0000 -1.0000 0.5000`，残差 `4.4409E-16`，F90 模块测试 `34.0000`，输出 `PROBE_OK` 退出码 0。
+  - `libfortran_lapack_probe.so` 为 ELF64 AArch64，`NEEDED` 仅 `libc.so`（OHOS musl），19 个非弱未定义符号全部在 OHOS sysroot `libc.so` 中解析（仅 3 个常规弱符号未定义），glibc-only 符号 0。
+- 边界：尚未在真机运行（qemu 用户态验证 + 动态库结构/符号审计）；未做 quadmath（`real(16)`）；OpenBLAS 为单线程静态版；Flang 非 GCC，Octave autoconf 的 `F77` 探测可能需缓存覆盖（完整 Octave 尚未编译）。
+
+### Qt 6.8.3 OpenHarmony QPA 补丁（Release [`qtbase-6.8.3-ohos-patches-v1`](https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1)，CI run `51524592467`）
+
+- 参考来源：OpenHarmony SIG Qt 公开补丁（`patch/v6.5.6/qtbase.patch`、`v5.15.12`、`v5.15.17` 及两阶段 host→cross 构建脚本）、Qt 上游 `6.12/dev` 官方 `src/plugins/platforms/ohos/` 实现思路，适配到 Qt **`6.8.3`** QPA 接口（无专有华为/Qt 商业源码）。
+- 补丁 `patches/qtbase-6.8.3-ohos.patch`（约 111 KB，`git apply` 干净应用于官方 `v6.8.3` `c07c2d5a`）：实现 `libqohos.so` QPA 插件（raster `OH_NativeWindow` buffer 路径 + EGL window surface、`OH_NativeVSync` 事件分发、FreeType 字体库扫描 `/system/fonts`、按键映射、XComponent 交接接口 `qt_ohos_attach_xcomponent`）与 `qsystemdetection`/`linux-ohos-clang` mkspec 支持。
+- 交叉编译产物 `qtbase-6.8.3-ohos-aarch64.tar.gz`（6,636,577 B，sha256 `6411b7de813db1b2baea2ebdfa0f9aebce987b90521422e2b98825a22ff8aacd`）与补丁包 `qtbase-6.8.3-ohos-patch-bundle.tar.gz`（sha256 `23bd0853deb139e0c62b6ed6b37470ce1faecdc1bf4380f62362ed9603908276`）：
+  - `libQt6Core.so.6.8.3`（8,413,208 B）、`libQt6Gui.so.6.8.3`（10,449,096 B）、`plugins/platforms/libqohos.so`（200,672 B）均为 ELF64 AArch64，`NEEDED` 全部为鸿蒙 sysroot / NDK libc++ / Qt 自身库。
+  - CI 符号审计（主智能体已回读核对发布资产 sha256/sums/digest 一致）：`libQt6Core`、`libQt6Gui`、`libqohos` 及链接测试程序 `smoke` 的 **glibc-only 符号均为 0、未解析非弱未定义符号均为 0**。
+- 边界：当前里程碑交叉编译了 Core+Gui+QPA 插件（未交叉 QtWidgets/QML 模块）；尚未打 `.hap` 或在真机/模拟器运行。后续 FreeCAD/Octave GUI 仍需在此 QPA 上交叉 Widgets/OpenGL 模块与宿主界面集成。
 

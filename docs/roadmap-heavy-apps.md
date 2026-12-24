@@ -63,3 +63,12 @@
 
 - **CPython 3.11.9 `libpython3.11.so` 交叉编译到 OHOS musl NDK：实测通过**（`cross configure` 与 `cross make` 均 rc=0）。对 FreeCAD / Blender 来说，嵌入 Python 运行时的最大不确定性之一已经排除；仍需适配 C 扩展与标准库打包。
 - **OpenBLAS `NO_FORTRAN=1` 纯 C BLAS：实测通过**（产出 ELF64 AArch64 对象文件）。仅覆盖纯 C BLAS，不含 Fortran LAPACK；Octave 完整数值栈仍卡在 **NDK 无 Fortran 前端** + Qt6 鸿蒙 QPA 缺失这两项。
+
+
+---
+
+## 2026-12-24 后续实测更新（上述路线已部分落地）
+
+- **Fortran 阻塞已打通工具链层**：`tzhazuma/ohos-fortran-toolchain` 发布 `flang-ohos-musl-v1`（LLVM Flang 21.1.8 + 交叉 `flang-rt` + 含 LAPACK 的 OpenBLAS 0.3.34），qemu-aarch64 实跑 `dgesv` 通过，共享库仅依赖 OHOS `libc.so`。Octave 剩余阻塞转为：autoconf 对 LLVM Flang 的 F77 探测适配 + libcruft 编译 + Qt 6.8.3 Widgets/QPA 真机验证。
+- **Qt 6.8.3 QPA 补丁已产出**：`tzhazuma/qt6-openharmony` 发布 `qtbase-6.8.3-ohos-patches-v1`，Core/Gui/`libqohos.so` 交叉链接成功且符号审计 0 缺失。FreeCAD/Octave GUI 下一步是在该补丁基础上交叉 Qt Widgets/OpenGL 模块并接入 ArkUI `XComponent`。
+- **Blender**：`tzhazuma/blender-harmonyos` 已发布 musl 依赖 18 个与 GHOST OHOS 窗口后端（`libbf_intern_ghost.a`）+ `libbf_blenlib.a` 等静态库（Release `ohos-deps-v1`、`ohos-core-v1`）；完整 `libblender.so` 仍需 OIIO/OCIO musl 交叉、GLES3 epoxy 替代与链接阶段验证。

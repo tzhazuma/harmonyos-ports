@@ -162,7 +162,8 @@
       "upstream_repo": "FreeCAD/FreeCAD",
       "track": "latest_release",
       "baseline": "26.3",
-      "status": "planned"
+      "status": "planned",
+      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
     },
     {
       "id": "blender",
@@ -171,7 +172,11 @@
       "track": "branch_head",
       "branch": "android",
       "baseline": "2ca6aa7b2800179e5e80ceff261168b274265e7a",
-      "status": "in_progress"
+      "status": "in_progress",
+      "milestone_releases": [
+        "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-deps-v1",
+        "https://github.com/tzhazuma/blender-harmonyos/releases/tag/ohos-core-v1"
+      ]
     },
     {
       "id": "octave",
@@ -180,7 +185,9 @@
       "track": "ftp_tarball",
       "ftp_url": "https://ftp.gnu.org/gnu/octave/",
       "baseline": "11.3.0",
-      "status": "planned"
+      "status": "planned",
+      "fortran_toolchain": "https://github.com/tzhazuma/ohos-fortran-toolchain/releases/tag/flang-ohos-musl-v1",
+      "qt_qpa_patches": "https://github.com/tzhazuma/qt6-openharmony/releases/tag/qtbase-6.8.3-ohos-patches-v1"
     }
   ]
 }

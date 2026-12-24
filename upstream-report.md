@@ -1,6 +1,6 @@
 # HarmonyOS ports 上游跟踪报告
 
-- 更新时间（UTC）：`2026-12-24T01:33:20Z`
+- 更新时间（UTC）：`2026-12-24T02:00:02Z`
 
 | 应用 | 目标仓 | 上游仓 | 最新稳定版本 | 基线版本 | 状态 |
 |---|---|---|---|---|---|
@@ -27,23 +27,4 @@
 
 ## 本次变化
 
-- `notecraft`：首次记录 {'tag': 'v0.0.42', 'published_at': '2026-12-22T15:50:45Z'}
-- `craft-launcher`：首次记录 {'tag': 'v0.21.2', 'published_at': '2026-12-23T23:12:31Z'}
-- `photocraft`：首次记录 {'tag': 'v0.24.6', 'published_at': '2026-12-10T22:33:27Z'}
-- `vectorcraft`：首次记录 {'tag': 'v0.27.0', 'published_at': '2026-12-21T13:14:38Z'}
-- `solidcraft`：首次记录 {'tag': 'v0.70.0', 'published_at': '2026-12-23T01:14:34Z'}
-- `filmcraft`：首次记录 {'tag': 'v0.21.1', 'published_at': '2026-12-07T05:12:12Z'}
-- `lightcraft`：首次记录 {'tag': 'v0.23.0', 'published_at': '2026-12-13T22:58:14Z'}
-- `pdfcraft`：首次记录 {'tag': 'v0.23.2', 'published_at': '2026-12-02T11:09:44Z'}
-- `effectcraft`：首次记录 {'tag': 'v0.27.0', 'published_at': '2026-12-20T14:17:33Z'}
-- `designcraft`：首次记录 {'tag': 'v0.23.0', 'published_at': '2026-12-20T02:06:11Z'}
-- `figcraft`：首次记录 {'tag': 'v0.21.0', 'published_at': '2026-12-16T13:18:18Z'}
-- `wordcraft`：首次记录 {'tag': 'v0.22.0', 'published_at': '2026-12-23T18:06:07Z'}
-- `soundcraft`：首次记录 {'tag': 'v0.21.0', 'published_at': '2026-11-29T07:39:09Z'}
-- `deckcraft`：首次记录 {'tag': 'v0.20.0', 'published_at': '2026-11-28T20:55:59Z'}
-- `cadcraft`：首次记录 {'tag': 'v0.22.1', 'published_at': '2026-12-17T08:05:23Z'}
-- `gridcraft`：首次记录 {'tag': 'v0.20.0', 'published_at': '2026-11-29T04:23:55Z'}
-- `mailcraft`：首次记录 {'tag': 'v0.19.0', 'published_at': '2026-12-23T22:48:38Z'}
-- `freecad`：首次记录 {'tag': '26.3', 'published_at': '2026-12-03T15:07:52Z'}
-- `blender`：首次记录 {'branch': 'android', 'sha': '2ca6aa7b2800179e5e80ceff261168b274265e7a'}
-- `octave`：首次记录 {'ftp_version': '11.3.0'}
+- 无新增版本/tag 漂移（相比上次记录）

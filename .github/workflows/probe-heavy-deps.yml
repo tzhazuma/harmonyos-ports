@@ -1,0 +1,91 @@
+name: Probe heavy C dependencies on OpenHarmony NDK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ohos-heavy-deps-probe
+  cancel-in-progress: false
+
+env:
+  TC_ROOT: ${{ github.workspace }}/.ohos-toolchain
+
+jobs:
+  cpython:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TC_ROOT }}
+          key: ohos-sdk-5.0.0.71-clt-5.0.11.100-v1
+      - name: Run CPython cross probe
+        run: |
+          bash probes/probe_cpython.sh "$TC_ROOT" "$GITHUB_WORKSPACE/cpython-result.md"
+          ls -la "$GITHUB_WORKSPACE/cpython-result.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpython-probe-md
+          path: cpython-result.md
+          if-no-files-found: error
+
+  openblas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.TC_ROOT }}
+          key: ohos-sdk-5.0.0.71-clt-5.0.11.100-v1
+      - name: Run OpenBLAS NO_FORTRAN cross probe
+        run: |
+          bash probes/probe_openblas.sh "$TC_ROOT" "$GITHUB_WORKSPACE/openblas-result.md"
+          ls -la "$GITHUB_WORKSPACE/openblas-result.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openblas-probe-md
+          path: openblas-result.md
+          if-no-files-found: error
+
+  summarize:
+    needs: [cpython, openblas]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cpython-probe-md
+          path: /tmp/p1
+      - uses: actions/download-artifact@v4
+        with:
+          name: openblas-probe-md
+          path: /tmp/p2
+      - name: Write and commit probe report
+        run: |
+          set -e
+          {
+            echo "# 重型 C/Fortran 依赖在 OpenHarmony 5.0 NDK 上的交叉编译实测报告"
+            echo ""
+            echo "（由 GitHub Actions workflow \`probe-heavy-deps.yml\` 实际交叉编译生成；SDK 为 OpenHarmony 5.0.0 API 12 NDK Clang 15。）"
+            echo ""
+            cat /tmp/p1/cpython-result.md
+            echo ""
+            cat /tmp/p2/openblas-result.md
+            echo ""
+            echo "## 对上层移植的结论解读"
+            echo "- 若 CPython 交叉通过，说明 FreeCAD/Blender 嵌入 Python 的底层运行时可在 musl 鸿蒙构建（后续仍需处理 Python C 扩展交叉编译与标准库打包）。"
+            echo "- OpenBLAS \`NO_FORTRAN=1\` 仅产出纯 C BLAS 核心（不含完整 LAPACK  Fortran 例程），若通过只能支撑纯 C BLAS 场景；完整 Octave 仍需可用 Fortran 编译器（OHOS NDK 未内置 flang）。"
+          } > docs/heavy-deps-probe-results.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/heavy-deps-probe-results.md
+          git diff --cached --quiet || git commit -m "docs(probe): commit actual cross-compile results for CPython and OpenBLAS on OHOS NDK"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break || sleep 5
+          done

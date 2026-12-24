@@ -52,8 +52,8 @@
     "published_at": "2026-11-29T07:39:09Z"
   },
   "deckcraft": {
-    "tag": "v0.20.0",
-    "published_at": "2026-11-28T20:55:59Z"
+    "tag": null,
+    "published_at": null
   },
   "cadcraft": {
     "tag": "v0.22.1",

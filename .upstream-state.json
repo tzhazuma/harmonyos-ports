@@ -1,0 +1,81 @@
+{
+  "notecraft": {
+    "tag": "v0.0.42",
+    "published_at": "2026-12-22T15:50:45Z"
+  },
+  "craft-launcher": {
+    "tag": "v0.21.2",
+    "published_at": "2026-12-23T23:12:31Z"
+  },
+  "photocraft": {
+    "tag": "v0.24.6",
+    "published_at": "2026-12-10T22:33:27Z"
+  },
+  "vectorcraft": {
+    "tag": "v0.27.0",
+    "published_at": "2026-12-21T13:14:38Z"
+  },
+  "solidcraft": {
+    "tag": "v0.70.0",
+    "published_at": "2026-12-23T01:14:34Z"
+  },
+  "filmcraft": {
+    "tag": "v0.21.1",
+    "published_at": "2026-12-07T05:12:12Z"
+  },
+  "lightcraft": {
+    "tag": "v0.23.0",
+    "published_at": "2026-12-13T22:58:14Z"
+  },
+  "pdfcraft": {
+    "tag": "v0.23.2",
+    "published_at": "2026-12-02T11:09:44Z"
+  },
+  "effectcraft": {
+    "tag": "v0.27.0",
+    "published_at": "2026-12-20T14:17:33Z"
+  },
+  "designcraft": {
+    "tag": "v0.23.0",
+    "published_at": "2026-12-20T02:06:11Z"
+  },
+  "figcraft": {
+    "tag": "v0.21.0",
+    "published_at": "2026-12-16T13:18:18Z"
+  },
+  "wordcraft": {
+    "tag": "v0.22.0",
+    "published_at": "2026-12-23T18:06:07Z"
+  },
+  "soundcraft": {
+    "tag": "v0.21.0",
+    "published_at": "2026-11-29T07:39:09Z"
+  },
+  "deckcraft": {
+    "tag": "v0.20.0",
+    "published_at": "2026-11-28T20:55:59Z"
+  },
+  "cadcraft": {
+    "tag": "v0.22.1",
+    "published_at": "2026-12-17T08:05:23Z"
+  },
+  "gridcraft": {
+    "tag": "v0.20.0",
+    "published_at": "2026-11-29T04:23:55Z"
+  },
+  "mailcraft": {
+    "tag": "v0.19.0",
+    "published_at": "2026-12-23T22:48:38Z"
+  },
+  "freecad": {
+    "tag": "26.3",
+    "published_at": "2026-12-03T15:07:52Z"
+  },
+  "blender": {
+    "branch": "android",
+    "sha": "2ca6aa7b2800179e5e80ceff261168b274265e7a"
+  },
+  "octave": {
+    "ftp_version": "11.3.0"
+  }
+}

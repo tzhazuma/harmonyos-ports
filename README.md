@@ -203,3 +203,25 @@ gh workflow run track-upstream.yml -R tzhazuma/harmonyos-ports --ref main
 - **Octave `11.3.0`**：原版源码零补丁交叉编译 `liboctave.so.13`/`liboctinterp.so.15`，嵌入 Flang 交叉 LAPACK 3.12 + OpenBLAS + FFTW，ArkUI 控制台/脚本编辑器 + Canvas 曲线图。非 Qt GUI；部分可选外部库（SuiteSparse/HDF5 等）关闭；未做真机运行测试。
 - **Blender `5.3.0-alpha`**：嵌入真实交叉编译的 `libbf_blenlib.a`/`libbf_intern_ghost.a`/`libbf_dna.a` 等，在 ArkUI `XComponent` 上由 `GHOST_ContextEGL` 建立 GLES3 上下文渲染 Blender CDT/Perlin fBm 地形网格。这是 Blender 核心几何与窗口层 `.hap`，**不是**完整桌面 Blender（未链接 `libblender.so`，无 Python/Cycles/EEVEE/`bf_gpu`）。未做真机运行测试。
 - **签名与真机**：所有 `.hap` 使用 OpenHarmony 官方公开 debug 材料（`os_integration` profile）签名，适用于 OpenHarmony 开发/测试设备；华为商用零售 HarmonyOS NEXT 手机需开发者账号证书与绑定 UDID 的 profile。**全部 22 个 `.hap` 均未在物理真机或模拟器上安装运行。**
+
+
+## 7 个新候选双端补齐与严格同源对齐（Android APK + HarmonyOS `.hap`）
+
+针对此前官方目录里 7 个未移植应用（`anicraft`、`texturecraft`、`materialcraft`、`craft-anything`、`stencilcraft`、`loopcraft`、`boxcraft`），已全部补齐 **Android 原生 APK** 与 **HarmonyOS 原生 `.hap`**，且每款两端都固定拉取**完全相同的 40 位上游 commit SHA**（CI 校验 commit 一致才构建）。Android APK 全部统一使用 **Mac debug 证书**（证书 SHA-256 `9c0dbe75bdd9397ed171b8562105d9d51e814753ef9b488634cf0fb60524f066`）云端重签，附共享 `SHA256SUMS.txt`；鸿蒙 `.hap` 使用公开 OpenHarmony debug 测试材料签名，各附 `SHA256SUMS.txt`。
+
+- Android 下载总页（7 款都在此 Release，已同步上架到主页 `android-ports`，主页原生应用数 23 → **30**，跟踪器未移植候选降为 **0**）：[`tzhazuma/artcraft-android` Release `v2026.12.25-candidates`](https://github.com/tzhazuma/artcraft-android/releases/tag/v2026.12.25-candidates)（Mac 重签 CI run `51764386418`；重签后 7 个线上资产 `digest`/`SHA256SUMS.txt` 复核一致，样本本地 `apksigner verify --print-certs` 证书指纹 `9c0dbe75…` 确认）。
+- 鸿蒙 `.hap`：全部经主智能体从线上独立重新下载核对 sha256/sums/digest 一致、`verify-app success`、`.so` ELF64 AArch64 且含真实 Rust 符号。
+
+| 候选 | 统一 pinned 上游 commit | Android 包（大小） | 鸿蒙 `.hap`（大小 / sha256 前 16 位）与 Release |
+|---|---|---|---|
+| AniCraft | `e2e8a68d6791d088553fb295d6820f2eb72015b7`（`v0.3.0`） | `anicraft-0.3.0-android-arm64.apk`（47,618,863 B） | `anicraft-0.3.0-openharmony-arm64.hap`（21,093,479 B / `67aadd38aa967d0e`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/anicraft-v0.3.0-ohos) |
+| TextureCraft | `a9bcffc905db6ae3d9c421474ac21b5c3d692227`（`v0.7.4`） | `texturecraft-0.7.4-android-arm64.apk`（79,498,031 B） | `texturecraft-0.7.4-openharmony-arm64.hap`（3,605,013 B / `6c5a40194586419e`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/texturecraft-v0.7.4-ohos) |
+| MaterialCraft | `c913d46dd0d04061be13b885212dc366e6a89123`（`v0.5.0`） | `materialcraft-0.5.0-android-arm64.apk`（106,773,295 B） | `materialcraft-0.5.0-openharmony-arm64.hap`（11,291,586 B / `defe82498ca4e446`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos/releases/tag/materialcraft-v0.5.0-ohos) |
+| Craft Anything | `147ae6fec8af767c5e90dc190794c2610431d52e`（`v0.7.0`） | `craft-anything-0.7.0-android-arm64.apk`（51,301,246 B） | `craftanything-0.7.0-openharmony-arm64.hap`（19,005,376 B / `dfdb818a1c920b58`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/craftanything-v0.7.0-ohos) |
+| StencilCraft | `11e40181ab2faeaa18e273d09d1e03c352664a2e`（`v0.1.1`） | `stencilcraft-0.1.1-android-arm64.apk`（143,567,663 B） | `stencilcraft-0.1.1-openharmony-arm64.hap`（11,373,185 B / `9e9f0d7a085fe71b`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/stencilcraft-v0.1.1-ohos) |
+| LoopCraft | `b8c44d83bc367d878033186893a0a80f5a78a20d`（无 release tag，`main` 固定 commit，v0.1.1） | `loopcraft-0.1.1-android-arm64.apk`（80,509,743 B） | `loopcraft-0.1.1-openharmony-arm64.hap`（5,162,998 B / `8d34287b2cc22c59`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/loopcraft-v0.1.1-ohos) |
+| BoxCraft | `e6a3e069dc78a352d3585b8d2c355f715f72a204`（无 release tag，`main` 固定 commit，v0.1.0） | `boxcraft-0.1.0-android-arm64.apk`（51,153,711 B） | `boxcraft-0.1.0-openharmony-arm64.hap`（3,743,054 B / `afe13d78297c9818`）· [Release](https://github.com/tzhazuma/artcraft-harmonyos-extra/releases/tag/boxcraft-v0.1.0-ohos) |
+
+- **Android 形态**：把上游桌面 egui 引擎与 UI 直接经 `eframe`/`wgpu` GameActivity 交叉编译为原生 APK（AniCraft 用 CPU 档且关音频输出；部分应用 `rfd` 文件对话框为占位桩、剪贴板为桩/补丁；均未做真机运行测试）。
+- **鸿蒙形态**：交叉编译上游纯 Rust 核心 crate 并由 ArkUI 原生工作台驱动（AniCraft 交叉 15 个 crate 含 `anicraft-doc` 关键帧求值/Easing 与可编辑关键帧画布；TextureCraft `texel`+`core` 噪声/混合/法线/Cook-Torrance 与拖光源画布；MaterialCraft `nodes`/`core` 真实 `NodeDefinition::cook` 9 节点链与 GGX 光照预览；Craft Anything `evidence`/`formats` WASM/ASAR 构建解析；StencilCraft `geom`/`doc`/`kerf`/`tiling` 刀模偏移画布；LoopCraft `dsp`/`project`/`audio` 步进音序器离线渲染波形与 FFT 频谱；BoxCraft `model` 纯 Rust 定义规划模型——鸿蒙不含完整桌面 egui UI，BoxCraft 无 hypervisor 后端、Craft Anything 不含在线 AI 流水线）。鸿蒙这 7 款 bridge 的宿主 `cargo test` 均在 CI 通过后才交叉编译；全部未做真机安装运行测试。
+

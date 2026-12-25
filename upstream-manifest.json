@@ -259,7 +259,11 @@
       "track": "latest_release",
       "baseline": "v0.3.0",
       "baseline_commit": "e2e8a68d6791d088553fb295d6820f2eb72015b7",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "anicraft-v0.3.0-ohos",
+      "asset": "anicraft-0.3.0-openharmony-arm64.hap",
+      "release_asset_size": 21093479,
+      "release_sha256": "67aadd38aa967d0effa0f6e6f942c89e14139d2add360ceb26405072bf3c7762"
     },
     {
       "id": "texturecraft",
@@ -268,7 +272,11 @@
       "track": "latest_release",
       "baseline": "v0.7.4",
       "baseline_commit": "a9bcffc905db6ae3d9c421474ac21b5c3d692227",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "texturecraft-v0.7.4-ohos",
+      "asset": "texturecraft-0.7.4-openharmony-arm64.hap",
+      "release_asset_size": 3605013,
+      "release_sha256": "6c5a40194586419e1637bdc03639e454903b3776508ab6524a87fcaf25ac7ff4"
     },
     {
       "id": "materialcraft",
@@ -277,7 +285,11 @@
       "track": "latest_release",
       "baseline": "v0.5.0",
       "baseline_commit": "c913d46dd0d04061be13b885212dc366e6a89123",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "materialcraft-v0.5.0-ohos",
+      "asset": "materialcraft-0.5.0-openharmony-arm64.hap",
+      "release_asset_size": 11291586,
+      "release_sha256": "defe82498ca4e446036eb96f1d1b55820dac0fc26998e2c13379403c6cd004eb"
     },
     {
       "id": "craft-anything",

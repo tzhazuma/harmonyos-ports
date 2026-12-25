@@ -1,6 +1,6 @@
 # HarmonyOS ports 上游跟踪报告
 
-- 更新时间（UTC）：`2026-12-25T09:08:05Z`
+- 更新时间（UTC）：`2026-12-25T10:03:27Z`
 
 | 应用 | 目标仓 | 上游仓 | 最新稳定版本 | 基线版本 | 状态 |
 |---|---|---|---|---|---|
@@ -24,21 +24,14 @@
 | `freecad` | `tzhazuma/freecad-harmonyos` | `FreeCAD/FreeCAD` | release `26.3` (2026-12-03) | `26.3` | released |
 | `blender` | `tzhazuma/blender-harmonyos` | `blender/blender` | `android` @ `2ca6aa7b2800` | `2ca6aa7b2800179e5e80ceff261168b274265e7a` | core_released |
 | `octave` | `tzhazuma/octave-harmonyos` | `gnu-octave/octave` | GNU FTP `11.3.0` | `11.3.0` | released |
-| `anicraft` | `tzhazuma/artcraft-harmonyos` | `storytold/anicraft` | release `v0.3.0` (2026-11-28) | `v0.3.0` | in_progress |
-| `texturecraft` | `tzhazuma/artcraft-harmonyos` | `storytold/texturecraft` | release `v0.7.4` (2026-12-18) | `v0.7.4` | in_progress |
-| `materialcraft` | `tzhazuma/artcraft-harmonyos` | `storytold/materialcraft` | release `v0.5.0` (2026-12-07) | `v0.5.0` | in_progress |
-| `craft-anything` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/craft-anything` | release `v0.7.0` (2026-12-08) | `v0.7.0` | in_progress |
-| `stencilcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/stencilcraft` | release `v0.1.1` (2026-12-23) | `v0.1.1` | in_progress |
-| `loopcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/loopcraft` | `main` @ `b8c44d83bc36` | `b8c44d83bc367d878033186893a0a80f5a78a20d` | in_progress |
-| `boxcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/boxcraft` | `main` @ `7fdc904c6b02` | `e6a3e069dc78a352d3585b8d2c355f715f72a204` | in_progress |
+| `anicraft` | `tzhazuma/artcraft-harmonyos` | `storytold/anicraft` | release `v0.3.0` (2026-11-28) | `v0.3.0` | released |
+| `texturecraft` | `tzhazuma/artcraft-harmonyos` | `storytold/texturecraft` | release `v0.7.4` (2026-12-18) | `v0.7.4` | released |
+| `materialcraft` | `tzhazuma/artcraft-harmonyos` | `storytold/materialcraft` | release `v0.5.0` (2026-12-07) | `v0.5.0` | released |
+| `craft-anything` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/craft-anything` | release `v0.7.0` (2026-12-08) | `v0.7.0` | released |
+| `stencilcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/stencilcraft` | release `v0.1.1` (2026-12-23) | `v0.1.1` | released |
+| `loopcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/loopcraft` | `main` @ `b8c44d83bc36` | `b8c44d83bc367d878033186893a0a80f5a78a20d` | released |
+| `boxcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/boxcraft` | `main` @ `e3b3b4ea244f` | `e6a3e069dc78a352d3585b8d2c355f715f72a204` | released |
 
 ## 本次变化
 
-- `lightcraft`：{'tag': 'v0.23.0', 'published_at': '2026-12-13T22:58:14Z'} → {'tag': 'v0.24.0', 'published_at': '2026-12-25T01:25:28Z'}
-- `anicraft`：首次记录 {'tag': 'v0.3.0', 'published_at': '2026-11-28T08:56:06Z'}
-- `texturecraft`：首次记录 {'tag': 'v0.7.4', 'published_at': '2026-12-18T00:28:13Z'}
-- `materialcraft`：首次记录 {'tag': 'v0.5.0', 'published_at': '2026-12-07T12:12:33Z'}
-- `craft-anything`：首次记录 {'tag': 'v0.7.0', 'published_at': '2026-12-08T17:40:00Z'}
-- `stencilcraft`：首次记录 {'tag': 'v0.1.1', 'published_at': '2026-12-23T23:05:24Z'}
-- `loopcraft`：首次记录 {'branch': 'main', 'sha': 'b8c44d83bc367d878033186893a0a80f5a78a20d'}
-- `boxcraft`：首次记录 {'branch': 'main', 'sha': '7fdc904c6b021e7de769caad142ff79e31738686'}
+- `boxcraft`：{'branch': 'main', 'sha': '7fdc904c6b021e7de769caad142ff79e31738686'} → {'branch': 'main', 'sha': 'e3b3b4ea244fb0338140694f2b85c45b8de066d6'}

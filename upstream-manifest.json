@@ -251,6 +251,71 @@
       "asset": "octave-11.3.0-openharmony-arm64.hap",
       "release_asset_size": 50220047,
       "release_sha256": "a7db5d3d734a592aa656dc92c5c0d06b4944c6212f3c817cce21e97be12fb0f9"
+    },
+    {
+      "id": "anicraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/anicraft",
+      "track": "latest_release",
+      "baseline": "v0.3.0",
+      "baseline_commit": "e2e8a68d6791d088553fb295d6820f2eb72015b7",
+      "status": "in_progress"
+    },
+    {
+      "id": "texturecraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/texturecraft",
+      "track": "latest_release",
+      "baseline": "v0.7.4",
+      "baseline_commit": "a9bcffc905db6ae3d9c421474ac21b5c3d692227",
+      "status": "in_progress"
+    },
+    {
+      "id": "materialcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos",
+      "upstream_repo": "storytold/materialcraft",
+      "track": "latest_release",
+      "baseline": "v0.5.0",
+      "baseline_commit": "c913d46dd0d04061be13b885212dc366e6a89123",
+      "status": "in_progress"
+    },
+    {
+      "id": "craft-anything",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
+      "upstream_repo": "storytold/craft-anything",
+      "track": "latest_release",
+      "baseline": "v0.7.0",
+      "baseline_commit": "147ae6fec8af767c5e90dc190794c2610431d52e",
+      "status": "in_progress"
+    },
+    {
+      "id": "stencilcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
+      "upstream_repo": "storytold/stencilcraft",
+      "track": "latest_release",
+      "baseline": "v0.1.1",
+      "baseline_commit": "11e40181ab2faeaa18e273d09d1e03c352664a2e",
+      "status": "in_progress"
+    },
+    {
+      "id": "loopcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
+      "upstream_repo": "storytold/loopcraft",
+      "track": "branch_head",
+      "branch": "main",
+      "baseline": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+      "baseline_commit": "b8c44d83bc367d878033186893a0a80f5a78a20d",
+      "status": "in_progress"
+    },
+    {
+      "id": "boxcraft",
+      "target_repo": "tzhazuma/artcraft-harmonyos-extra",
+      "upstream_repo": "storytold/boxcraft",
+      "track": "branch_head",
+      "branch": "main",
+      "baseline": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
+      "baseline_commit": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
+      "status": "in_progress"
     }
   ]
 }

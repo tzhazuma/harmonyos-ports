@@ -24,8 +24,8 @@
     "published_at": "2026-12-07T05:12:12Z"
   },
   "lightcraft": {
-    "tag": "v0.23.0",
-    "published_at": "2026-12-13T22:58:14Z"
+    "tag": "v0.24.0",
+    "published_at": "2026-12-25T01:25:28Z"
   },
   "pdfcraft": {
     "tag": "v0.23.2",
@@ -77,5 +77,33 @@
   },
   "octave": {
     "ftp_version": "11.3.0"
+  },
+  "anicraft": {
+    "tag": "v0.3.0",
+    "published_at": "2026-11-28T08:56:06Z"
+  },
+  "texturecraft": {
+    "tag": "v0.7.4",
+    "published_at": "2026-12-18T00:28:13Z"
+  },
+  "materialcraft": {
+    "tag": "v0.5.0",
+    "published_at": "2026-12-07T12:12:33Z"
+  },
+  "craft-anything": {
+    "tag": "v0.7.0",
+    "published_at": "2026-12-08T17:40:00Z"
+  },
+  "stencilcraft": {
+    "tag": "v0.1.1",
+    "published_at": "2026-12-23T23:05:24Z"
+  },
+  "loopcraft": {
+    "branch": "main",
+    "sha": "b8c44d83bc367d878033186893a0a80f5a78a20d"
+  },
+  "boxcraft": {
+    "branch": "main",
+    "sha": "7fdc904c6b021e7de769caad142ff79e31738686"
   }
 }

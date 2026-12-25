@@ -286,7 +286,11 @@
       "track": "latest_release",
       "baseline": "v0.7.0",
       "baseline_commit": "147ae6fec8af767c5e90dc190794c2610431d52e",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "craftanything-v0.7.0-ohos",
+      "asset": "craftanything-0.7.0-openharmony-arm64.hap",
+      "release_asset_size": 19005376,
+      "release_sha256": "dfdb818a1c920b58ab8ed97f7738cc9e5694c015c64ff855daf92bcaa5bf71e3"
     },
     {
       "id": "stencilcraft",
@@ -295,7 +299,11 @@
       "track": "latest_release",
       "baseline": "v0.1.1",
       "baseline_commit": "11e40181ab2faeaa18e273d09d1e03c352664a2e",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "stencilcraft-v0.1.1-ohos",
+      "asset": "stencilcraft-0.1.1-openharmony-arm64.hap",
+      "release_asset_size": 11373185,
+      "release_sha256": "9e9f0d7a085fe71b73c243809eb2b1d1018db3e9aa1b78964a7d0bda15493865"
     },
     {
       "id": "loopcraft",
@@ -305,7 +313,11 @@
       "branch": "main",
       "baseline": "b8c44d83bc367d878033186893a0a80f5a78a20d",
       "baseline_commit": "b8c44d83bc367d878033186893a0a80f5a78a20d",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "loopcraft-v0.1.1-ohos",
+      "asset": "loopcraft-0.1.1-openharmony-arm64.hap",
+      "release_asset_size": 5162998,
+      "release_sha256": "8d34287b2cc22c591f1aba12e8013dc0ae6508fcdba0340e263de75ff9bdb68e"
     },
     {
       "id": "boxcraft",
@@ -315,7 +327,11 @@
       "branch": "main",
       "baseline": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
       "baseline_commit": "e6a3e069dc78a352d3585b8d2c355f715f72a204",
-      "status": "in_progress"
+      "status": "released",
+      "release_tag": "boxcraft-v0.1.0-ohos",
+      "asset": "boxcraft-0.1.0-openharmony-arm64.hap",
+      "release_asset_size": 3743054,
+      "release_sha256": "afe13d78297c9818916e9aa2f9fee8d9dd910dbc74897a94b74d6cc09fef5500"
     }
   ]
 }

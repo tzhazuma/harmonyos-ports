@@ -263,7 +263,15 @@
       "release_tag": "anicraft-v0.3.0-ohos",
       "asset": "anicraft-0.3.0-openharmony-arm64.hap",
       "release_asset_size": 21093479,
-      "release_sha256": "67aadd38aa967d0effa0f6e6f942c89e14139d2add360ceb26405072bf3c7762"
+      "release_sha256": "67aadd38aa967d0effa0f6e6f942c89e14139d2add360ceb26405072bf3c7762",
+      "enhanced_release": {
+        "release_tag": "anicraft-v0.3.0-ohos-gpu",
+        "asset": "anicraft-0.3.0-gpu-openharmony-arm64.hap",
+        "size": 31482475,
+        "sha256": "7467c22b1d5ee950c53aaa6efe467d836419d9827376adf282883c32e745226e",
+        "repo": "tzhazuma/artcraft-harmonyos",
+        "feature": "upstream anicraft-gpu (wgpu 30 compute shader) GPU stage render + anicraft-audio mix + OHAudio libohaudio.so speaker output"
+      }
     },
     {
       "id": "texturecraft",
@@ -302,7 +310,15 @@
       "release_tag": "craftanything-v0.7.0-ohos",
       "asset": "craftanything-0.7.0-openharmony-arm64.hap",
       "release_asset_size": 19005376,
-      "release_sha256": "dfdb818a1c920b58ab8ed97f7738cc9e5694c015c64ff855daf92bcaa5bf71e3"
+      "release_sha256": "dfdb818a1c920b58ab8ed97f7738cc9e5694c015c64ff855daf92bcaa5bf71e3",
+      "enhanced_release": {
+        "release_tag": "craftanything-v0.7.0-ohos-ai",
+        "asset": "craftanything-0.7.0-ai-openharmony-arm64.hap",
+        "size": 74013579,
+        "sha256": "638212f22727abaa3f9aa62e1a26d2687d3986c9e6be61c3839a8baf6bfe4628",
+        "repo": "tzhazuma/artcraft-harmonyos-extra",
+        "feature": "upstream craft-anything-ai AiHub/Conversation agent loop + ureq/rustls(ring)/webpki-roots + INTERNET permission (user-supplied API key/URL)"
+      }
     },
     {
       "id": "stencilcraft",
@@ -315,7 +331,15 @@
       "release_tag": "stencilcraft-v0.1.1-ohos",
       "asset": "stencilcraft-0.1.1-openharmony-arm64.hap",
       "release_asset_size": 11373185,
-      "release_sha256": "9e9f0d7a085fe71b73c243809eb2b1d1018db3e9aa1b78964a7d0bda15493865"
+      "release_sha256": "9e9f0d7a085fe71b73c243809eb2b1d1018db3e9aa1b78964a7d0bda15493865",
+      "enhanced_release": {
+        "release_tag": "stencilcraft-v0.1.1-usb-bt-ohos",
+        "asset": "stencilcraft-0.1.1-usb-bt-openharmony-arm64.hap",
+        "size": 13782607,
+        "sha256": "b397067d866b6cc2515c12d35871734352de2a210251bf1419e40c1f17b7917e",
+        "repo": "tzhazuma/stencilcraft-harmonyos",
+        "feature": "upstream craft-machine Transport/MachineDriver protocol engine + OHOS USB DDK libusb_ndk.z.so bulk OTG and ArkTS Bluetooth SPP"
+      }
     },
     {
       "id": "loopcraft",
@@ -329,7 +353,15 @@
       "release_tag": "loopcraft-v0.1.1-ohos",
       "asset": "loopcraft-0.1.1-openharmony-arm64.hap",
       "release_asset_size": 5162998,
-      "release_sha256": "8d34287b2cc22c591f1aba12e8013dc0ae6508fcdba0340e263de75ff9bdb68e"
+      "release_sha256": "8d34287b2cc22c591f1aba12e8013dc0ae6508fcdba0340e263de75ff9bdb68e",
+      "enhanced_release": {
+        "release_tag": "loopcraft-v0.1.1-ohos-audio",
+        "asset": "loopcraft-0.1.1-audio-openharmony-arm64.hap",
+        "size": 5268983,
+        "sha256": "7bd940b6ad76ba461716dbca408af01a10c604803eb23e9279833192271973e3",
+        "repo": "tzhazuma/artcraft-harmonyos-extra",
+        "feature": "upstream render_offline PCM + OHAudio libohaudio.so hardware renderer speaker playback"
+      }
     },
     {
       "id": "boxcraft",

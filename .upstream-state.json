@@ -1,11 +1,11 @@
 {
   "notecraft": {
-    "tag": "v0.0.42",
-    "published_at": "2026-12-22T15:50:45Z"
+    "tag": "v0.0.43",
+    "published_at": "2026-12-25T19:27:46Z"
   },
   "craft-launcher": {
-    "tag": "v0.21.2",
-    "published_at": "2026-12-23T23:12:31Z"
+    "tag": "v0.21.3",
+    "published_at": "2026-12-25T22:15:01Z"
   },
   "photocraft": {
     "tag": "v0.24.6",
@@ -16,8 +16,8 @@
     "published_at": "2026-12-21T13:14:38Z"
   },
   "solidcraft": {
-    "tag": "v0.72.0",
-    "published_at": "2026-12-24T22:58:43Z"
+    "tag": "v0.73.0",
+    "published_at": "2026-12-26T01:42:13Z"
   },
   "filmcraft": {
     "tag": "v0.21.1",
@@ -104,6 +104,6 @@
   },
   "boxcraft": {
     "branch": "main",
-    "sha": "e3b3b4ea244fb0338140694f2b85c45b8de066d6"
+    "sha": "05384a8ce43d0313f5131c0c960ff237a2019c10"
   }
 }

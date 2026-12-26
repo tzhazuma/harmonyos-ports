@@ -1,14 +1,14 @@
 # HarmonyOS ports 上游跟踪报告
 
-- 更新时间（UTC）：`2026-12-25T10:03:27Z`
+- 更新时间（UTC）：`2026-12-26T08:45:23Z`
 
 | 应用 | 目标仓 | 上游仓 | 最新稳定版本 | 基线版本 | 状态 |
 |---|---|---|---|---|---|
-| `notecraft` | `tzhazuma/notecraft-harmonyos` | `AlienTechSoftware/notecraft` | release `v0.0.42` (2026-12-22) | `v0.0.42` | released |
-| `craft-launcher` | `tzhazuma/craft-launcher-harmonyos` | `storytold/craft-launcher` | release `v0.21.2` (2026-12-23) | `v0.21.2` | released |
+| `notecraft` | `tzhazuma/notecraft-harmonyos` | `AlienTechSoftware/notecraft` | release `v0.0.43` (2026-12-25) | `v0.0.42` | released |
+| `craft-launcher` | `tzhazuma/craft-launcher-harmonyos` | `storytold/craft-launcher` | release `v0.21.3` (2026-12-25) | `v0.21.2` | released |
 | `photocraft` | `tzhazuma/artcraft-harmonyos` | `storytold/photocraft` | release `v0.24.6` (2026-12-10) | `v0.24.6` | released |
 | `vectorcraft` | `tzhazuma/artcraft-harmonyos` | `storytold/vectorcraft` | release `v0.27.0` (2026-12-21) | `v0.27.0` | released |
-| `solidcraft` | `tzhazuma/artcraft-harmonyos` | `tangency-labs/solidcraft` | release `v0.72.0` (2026-12-24) | `v0.71.0` | released |
+| `solidcraft` | `tzhazuma/artcraft-harmonyos` | `tangency-labs/solidcraft` | release `v0.73.0` (2026-12-26) | `v0.71.0` | released |
 | `filmcraft` | `tzhazuma/artcraft-harmonyos` | `storytold/filmcraft` | release `v0.21.1` (2026-12-07) | `v0.21.1` | released |
 | `lightcraft` | `tzhazuma/artcraft-harmonyos` | `storytold/lightcraft` | release `v0.24.0` (2026-12-25) | `v0.23.0` | released |
 | `pdfcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/pdfcraft` | release `v0.23.2` (2026-12-02) | `v0.23.2` | released |
@@ -30,8 +30,11 @@
 | `craft-anything` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/craft-anything` | release `v0.7.0` (2026-12-08) | `v0.7.0` | released |
 | `stencilcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/stencilcraft` | release `v0.1.1` (2026-12-23) | `v0.1.1` | released |
 | `loopcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/loopcraft` | `main` @ `b8c44d83bc36` | `b8c44d83bc367d878033186893a0a80f5a78a20d` | released |
-| `boxcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/boxcraft` | `main` @ `e3b3b4ea244f` | `e6a3e069dc78a352d3585b8d2c355f715f72a204` | released |
+| `boxcraft` | `tzhazuma/artcraft-harmonyos-extra` | `storytold/boxcraft` | `main` @ `05384a8ce43d` | `e6a3e069dc78a352d3585b8d2c355f715f72a204` | released |
 
 ## 本次变化
 
-- `boxcraft`：{'branch': 'main', 'sha': '7fdc904c6b021e7de769caad142ff79e31738686'} → {'branch': 'main', 'sha': 'e3b3b4ea244fb0338140694f2b85c45b8de066d6'}
+- `notecraft`：{'tag': 'v0.0.42', 'published_at': '2026-12-22T15:50:45Z'} → {'tag': 'v0.0.43', 'published_at': '2026-12-25T19:27:46Z'}
+- `craft-launcher`：{'tag': 'v0.21.2', 'published_at': '2026-12-23T23:12:31Z'} → {'tag': 'v0.21.3', 'published_at': '2026-12-25T22:15:01Z'}
+- `solidcraft`：{'tag': 'v0.72.0', 'published_at': '2026-12-24T22:58:43Z'} → {'tag': 'v0.73.0', 'published_at': '2026-12-26T01:42:13Z'}
+- `boxcraft`：{'branch': 'main', 'sha': 'e3b3b4ea244fb0338140694f2b85c45b8de066d6'} → {'branch': 'main', 'sha': '05384a8ce43d0313f5131c0c960ff237a2019c10'}

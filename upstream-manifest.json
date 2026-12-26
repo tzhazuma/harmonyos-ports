@@ -375,7 +375,15 @@
       "release_tag": "boxcraft-v0.1.0-ohos",
       "asset": "boxcraft-0.1.0-openharmony-arm64.hap",
       "release_asset_size": 3743054,
-      "release_sha256": "afe13d78297c9818916e9aa2f9fee8d9dd910dbc74897a94b74d6cc09fef5500"
+      "release_sha256": "afe13d78297c9818916e9aa2f9fee8d9dd910dbc74897a94b74d6cc09fef5500",
+      "enhanced_qemu_release": {
+        "release_tag": "boxcraft-qemu-v0.1.0-ohos",
+        "asset": "boxcraft-0.1.0-qemu-openharmony-arm64.hap",
+        "size": 62658795,
+        "sha256": "61910d570827d26632ec133a47e471bfa0b85e01eab7ed5382833b6d3147f017",
+        "repo": "tzhazuma/boxcraft-harmonyos",
+        "feature": "embedded QEMU 10.2 aarch64-softmmu TCG TCI libqemu-system-aarch64-tci.so (qemu_system_entry dlopen) + libqemu-img.so + boxcraft-model VM spec validation + bundled ARM64 Linux kernel/initramfs"
+      }
     }
   ]
 }

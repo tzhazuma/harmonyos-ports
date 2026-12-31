@@ -16,8 +16,8 @@
     "published_at": "2026-12-21T13:14:38Z"
   },
   "solidcraft": {
-    "tag": "v0.77.0",
-    "published_at": "2026-12-29T13:00:04Z"
+    "tag": "v0.78.0",
+    "published_at": "2026-12-30T15:32:16Z"
   },
   "filmcraft": {
     "tag": "v0.21.1",
@@ -100,10 +100,10 @@
   },
   "loopcraft": {
     "branch": "main",
-    "sha": "c18f997803778656418abff2c1646969107b638f"
+    "sha": "85c9d6f017fa98962f0cc51fe406c6aef51385e6"
   },
   "boxcraft": {
     "branch": "main",
-    "sha": "2820eb9ecbbe823d65392e87eb65d996abdf186f"
+    "sha": "36c9e3705f525d8275a27a88d24afbbec2767515"
   }
 }
